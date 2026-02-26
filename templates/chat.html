@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomy - Asistente Virtual</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo.png') }}" type="image/x-icon" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+
+        <h2>ThomyBot</h2>
+      </div>
+      <ul class="sidebar__menu">
+        <li>
+          <a href="{{ url_for('home') }}">
+            <i class="ri-home-4-line"></i> Inicio
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('chat_page') }}">
+            <i class="ri-chat-3-line"></i> Chat
+          </a>
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main__content">
+      <header class="topbar">
+
+
+      </header>
+
+      <section class="chat__container">
+        <ul id="chat-box" class="chat__messages">
+          <li class="message bot">
+            <span><img src="{{ url_for('static', filename='img/logo.png') }}" alt="bot" /></span>
+            <p>¡Hola! Me llamo ThomyBot, soy tu asistente virtual. Por favor, ingresa tu nombre.</p>
+          </li>
+        </ul>
+
+        <form class="chat__form" onsubmit="event.preventDefault(); sendMessage();">
+          <input type="text" id="user-input" placeholder="Escribe tu mensaje..." />
+          <div class="button-row">
+            <button type="button" id="mic-button"><i class="ri-mic-line"></i></button>
+            <button type="submit"><i class="ri-arrow-up-line"></i></button>
+            <button type="button" id="mute-button"><i class="ri-volume-up-line"></i></button>
+          </div>
+
+        </form>
+
+        <div id="loading-spinner" class="loading-spinner" style="display: none"></div>
+        <span class="warning__msg">
+          ThomyBot está aquí para ayudarte, pero recuerda que solo soy un asistente virtual y nunca reemplazo a un
+          profesional de la salud mental.
+        </span>
+      </section>
+    </main>
+  </div>
+
+  <!-- Script del chatbot -->
+  <script>
+    let recognition;
+    let isVoiceMode = false;
+    let isMuted = false;
+
+    if ("webkitSpeechRecognition" in window) {
+      recognition = new webkitSpeechRecognition();
+      recognition.lang = "es-ES";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("user-input").value = transcript;
+        sendMessage();
+      };
+    }
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "es-ES";
+      speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById("mic-button").addEventListener("click", function () {
+      if (recognition && !isVoiceMode) {
+        recognition.start();
+        isVoiceMode = true;
+        this.innerHTML = '<i class="ri-mic-fill"></i>';
+      } else if (isVoiceMode) {
+        recognition.stop();
+        isVoiceMode = false;
+        this.innerHTML = '<i class="ri-mic-line"></i>';
+      }
+    });
+
+    document.getElementById("mute-button").addEventListener("click", function () {
+      isMuted = !isMuted;
+      this.innerHTML = isMuted
+        ? '<i class="ri-volume-mute-line"></i>'
+        : '<i class="ri-volume-up-line"></i>';
+    });
+
+    function sendMessage() {
+      const userInput = document.getElementById("user-input").value;
+      if (!userInput.trim()) return;
+
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<li class="message user"><span>Tú</span><p>${userInput}</p></li>`;
+      document.getElementById("user-input").value = "";
+
+      document.getElementById("loading-spinner").style.display = "block";
+
+      fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userInput }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          const botResponse = data.response;
+          chatBox.innerHTML += `
+            <li class="message bot">
+              <span><img src="../static/img/logo.png" alt=""></span>
+              <p>${botResponse}</p>
+            </li>`;
+          if (!isMuted && isVoiceMode) speak(botResponse);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        })
+        .finally(() => {
+          document.getElementById("loading-spinner").style.display = "none";
+        });
+    }
+  </script>
+</body>
+
+</html>

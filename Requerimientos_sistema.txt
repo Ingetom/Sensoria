@@ -1,0 +1,13 @@
+1. Diseñar e implementar el avatar.---listo
+2. habilitar el reconocimiento de voz.---listo
+3. pedirle al usuario el nombre.--- no se puede ya que el modelo es generalizado, no tiene la capacidad de diferenciar genero
+4. hacer el diseño responsive---listo
+5. mejorar la interfaz---listo
+
+/////
+
+Buenas practicas de programación
+
+Codigo simple
+Codigo indexado
+Documentacion del codigo
