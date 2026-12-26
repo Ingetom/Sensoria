@@ -1,15 +1,14 @@
 import os
 import re
 from flask import Flask, request, jsonify, render_template
-import google.generativeai as genai
+from google import genai
 
 app = Flask(__name__)
 
 api_key = os.getenv("GEMINI_API_KEY")
 if not api_key:
     raise RuntimeError("La variable de entorno GEMINI_API_KEY no está configurada.")
-genai.configure(api_key=api_key)
-model = genai.GenerativeModel("gemini-2.5-flash")
+client = genai.Client(api_key=api_key)
 
 # Variable global para almacenar el nombre del usuario
 user_name = None
@@ -82,7 +81,10 @@ def chat():
     )
 
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
         respuesta_bot = limpiar_respuesta(response.text)
         return jsonify({"response": respuesta_bot})
 
@@ -94,6 +96,10 @@ def chat():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        debug=False,
+    )
 
 
