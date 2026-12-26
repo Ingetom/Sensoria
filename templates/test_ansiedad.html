@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Test STAI — Evalúa tu nivel de ansiedad estado-rasgo con ThomyBot">
-  <meta name="theme-color" content="#1B4F72">
-  <title>Test de Ansiedad STAI — ThomyBot</title>
+  <meta name="description" content="Inventario de Ansiedad Estado-Rasgo STAI — Evalúa tu nivel de ansiedad con Sensoria">
+  <meta name="theme-color" content="#718B78">
+  <title>Cuestionario STAI — Sensoria</title>
 
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <!-- CSS principal -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}" type="image/png">
 
   <style>
     /* ── Overrides específicos del test ── */
@@ -169,8 +169,8 @@
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <h3>ThomyBot</h3>
-        <p>Asistente virtual de apoyo emocional disponible 24/7.</p>
+        <h3>Sensoria</h3>
+        <p>Un espacio informativo de bienestar emocional con inteligencia artificial.</p>
       </div>
       <div class="footer__col">
         <h4>Navegación</h4>
@@ -200,7 +200,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© 2025 ThomyBot. Todos los derechos reservados.</span>
+      <span>© 2025 Sensoria.</span>
     </div>
   </div>
 </footer>
@@ -261,11 +261,11 @@
     <div class="result-modal__actions">
       <a href="{{ url_for('chat_page') }}" class="btn btn-primary">
         <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
-        Hablar con ThomyBot
+        Hablar con Sensoria
       </a>
       <button type="button" class="btn btn-ghost" id="modalReset">
         <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
-        Repetir test
+        Repetir cuestionario
       </button>
     </div>
 

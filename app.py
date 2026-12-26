@@ -74,7 +74,7 @@ def chat():
 
     # Si ya tenemos el nombre, sí usamos Gemini
     prompt = (
-        f"Eres ThomyBot, un asistente virtual empático y amable. "
+        f"Eres Sensoria, un asistente con inteligencia artificial empático y amable. "
         f"Tu tarea es ayudar a {user_name} con sus dudas o emociones, "
         f"manteniendo un tono natural, comprensivo y profesional.\n\n"
         f"{user_name} dice: {user_input}"

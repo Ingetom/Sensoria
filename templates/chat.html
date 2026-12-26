@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ThomyBot — Conversa con tu asistente de apoyo emocional">
-  <meta name="theme-color" content="#1B4F72">
-  <title>Chat — ThomyBot</title>
+  <meta name="description" content="Sensoria — Un espacio para escucharte">
+  <meta name="theme-color" content="#718B78">
+  <title>Chat — Sensoria</title>
 
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -13,7 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
   <!-- CSS principal -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}" type="image/png">
 
   <style>
     /* ── Botón hamburguesa en móvil para sidebar ── */
@@ -176,8 +176,8 @@
 
     <!-- Logo -->
     <div class="chat-sidebar__logo">
-      <div class="chat-sidebar__logo-icon" aria-hidden="true">T</div>
-      <span>ThomyBot</span>
+      <div class="chat-sidebar__logo-icon" aria-hidden="true">S</div>
+      <span>Sensoria</span>
     </div>
 
     <!-- Navegación -->
@@ -214,7 +214,7 @@
     <div class="chat-sidebar__footer">
       <p class="chat-sidebar__disclaimer">
         <i class="bi bi-shield-check" aria-hidden="true"></i>
-        ThomyBot no reemplaza a un profesional de salud mental. Si estás en crisis, llama a una línea de ayuda.
+        Sensoria no reemplaza a un profesional de salud mental. Si estás en crisis, llama a una línea de ayuda.
       </p>
     </div>
   </aside>
@@ -229,11 +229,11 @@
       <div class="chat-topbar__bot-info">
         <div class="chat-topbar__avatar">
           <img src="{{ url_for('static', filename='img/logo.png') }}"
-               alt="Avatar de ThomyBot"
+               alt="Avatar de Sensoria"
                width="42" height="42">
         </div>
         <div>
-          <div class="chat-topbar__name">ThomyBot</div>
+          <div class="chat-topbar__name">Sensoria</div>
           <div class="chat-topbar__status">En línea</div>
         </div>
       </div>
@@ -256,10 +256,10 @@
       <div class="chat-welcome" id="chat-welcome">
         <div class="chat-welcome__avatar">
           <img src="{{ url_for('static', filename='img/logo.png') }}"
-               alt="ThomyBot"
+               alt="Sensoria"
                width="72" height="72">
         </div>
-        <h2>Hola, soy ThomyBot</h2>
+        <h2>Hola, soy Sensoria</h2>
         <p>
           Estoy aquí para escucharte y acompañarte. Puedes escribir cómo te sientes,
           o empezar con una de estas sugerencias:
@@ -271,8 +271,8 @@
           <button class="chat-welcome__chip" onclick="sendQuickMessage('Me siento ansioso últimamente')">
             Me siento ansioso
           </button>
-          <button class="chat-welcome__chip" onclick="sendQuickMessage('Quiero hacer el test de depresión')">
-            Quiero hacer un test
+          <button class="chat-welcome__chip" onclick="sendQuickMessage('Quiero hacer un cuestionario de bienestar')">
+            Quiero hacer un cuestionario
           </button>
           <button class="chat-welcome__chip" onclick="sendQuickMessage('No me siento bien emocionalmente')">
             No me siento bien
@@ -327,7 +327,7 @@
       </form>
 
       <p class="chat-disclaimer">
-        ThomyBot es un asistente virtual. No reemplaza la atención de un profesional de la salud mental.
+        Sensoria es un asistente con inteligencia artificial. No reemplaza la atención de un profesional de la salud mental.
       </p>
     </div>
 
@@ -433,7 +433,7 @@
     li.innerHTML = role === 'bot'
       ? `
           <div class="message__avatar">
-            <img src="${avatarSrc}" alt="ThomyBot" width="36" height="36">
+            <img src="${avatarSrc}" alt="Sensoria" width="36" height="36">
           </div>
           <div>
             <div class="message__bubble">${escapeHtml(text)}</div>
