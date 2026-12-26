@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="site-brand site-brand--footer" href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="32" height="32">
+          <span>Sensoria</span>
+        </a>
+        <p>Un espacio informativo de bienestar emocional con inteligencia artificial.</p>
+        <p class="site-footer__disclaimer">
+          Sensoria no ofrece atención médica, diagnóstico ni tratamiento.
+        </p>
+      </div>
+
+      <div class="site-footer__column">
+        <h2>Explorar</h2>
+        <a href="{{ url_for('home') }}#herramientas">Qué puedes hacer</a>
+        <a href="{{ url_for('test_depresion') }}">Cuestionario BDI-II</a>
+        <a href="{{ url_for('test_ansiedad') }}">Cuestionario STAI</a>
+        <a href="{{ url_for('chat_page') }}">Conversación</a>
+      </div>
+
+      <div class="site-footer__column">
+        <h2>Información</h2>
+        <a href="{{ url_for('terminos') }}">Términos de uso</a>
+        <a href="{{ url_for('privacidad') }}">Privacidad</a>
+        <a href="mailto:ptpachecop@unadvirtual.edu.co">Contacto por correo</a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>Sensoria</span>
+      <span>Si estás en peligro inmediato, contacta los servicios de emergencia de tu zona o a una persona de confianza.</span>
+    </div>
+  </div>
+</footer>

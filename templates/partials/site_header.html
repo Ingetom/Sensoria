@@ -1,0 +1,20 @@
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Navegación principal">
+    <a class="site-brand" href="{{ url_for('home') }}" aria-label="Sensoria, inicio">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="32" height="32">
+      <span>Sensoria</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-controls="site-menu" aria-expanded="false" aria-label="Abrir menú">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <div class="site-menu" id="site-menu">
+      <a href="{{ url_for('home') }}#herramientas">Qué puedes hacer</a>
+      <a href="{{ url_for('home') }}#tests">Cuestionarios</a>
+      <a href="{{ url_for('home') }}#acerca">Acerca de Sensoria</a>
+      <a class="btn btn-primary nav-cta" href="{{ url_for('chat_page') }}">Iniciar conversación</a>
+    </div>
+  </nav>
+</header>
