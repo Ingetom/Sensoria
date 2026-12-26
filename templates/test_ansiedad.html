@@ -1,556 +1,618 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../static/css/test_ansiedad.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
-    <link rel="shortcut icon" href="../static/img/T-removebg-preview.png" type="image/x-icon">
-    <title>Test de STAI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test STAI — Evalúa tu nivel de ansiedad estado-rasgo con ThomyBot">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Test de Ansiedad STAI — ThomyBot</title>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+
+  <style>
+    /* ── Overrides específicos del test ── */
+    body { background: var(--bg); }
+
+    /* Ocultar la barra cuando está en el top */
+    .test-progress-bar { display: none; }
+    .test-progress-bar.visible { display: block; }
+  </style>
 </head>
 <body>
 
-    <header class="header">
-       <a href="{{ url_for('home') }}" class="icono-salida">Volver</a>
-        <h1>Inventario de STAI </h1>
-    </header>
-   
+<!-- ══════════════════════════════════════
+     CABECERA DEL TEST
+     ══════════════════════════════════════ -->
+<header class="test-page-header">
+  <div class="container">
+    <a href="{{ url_for('home') }}" class="test-back-btn">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Volver al inicio
+    </a>
 
-<div class="container">
-    <section class="intro">
-        
-        <form action="./test_ansiedad.php" method="post">
+    <h1>Inventario de Ansiedad STAI</h1>
+    <p>State-Trait Anxiety Inventory — Spielberger, Gorsuch &amp; Lushene</p>
 
-           <div class="participante-container">
-                <h3 class="section-title">Datos del Participante</h3>
+    <div class="test-page-header__chips">
+      <span class="test-chip">
+        <i class="bi bi-question-circle" aria-hidden="true"></i>
+        40 preguntas
+      </span>
+      <span class="test-chip">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        ~15 minutos
+      </span>
+      <span class="test-chip">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        100% confidencial
+      </span>
+    </div>
+  </div>
+</header>
 
-                <p><strong>Nombre:</strong></p>
-                <input type="text" id="nombre" name="nombre" required placeholder="Ingrese su nombre completo">
-                
-                <p><strong>Edad:</strong></p>
-                <input type="number" id="edad" name="edad" min="10" max="100" required placeholder="Ej: 25">
-                
-                <p><strong>Género:</strong></p>
-                <label><input type="radio" name="genero" value="masculino" required> Masculino</label>
-                <label><input type="radio" name="genero" value="femenino" required> Femenino</label>
-                
-                <hr>
-            </div>
-            <p><strong>Ansiedad-Estado</strong></p>
-                    <p>Instrucciones: Este cuestionario consta de unas frases que se utilizan corrientemente para 
-                        describirse a uno mismo. Lea cada frase y seleccione la puntuación (0 - 3) que indique mejor
-                        como se SIENTE USTED AHORA MISMO, en este momento. No hay respuestas buenas ni malas. 
-                        No emplee demasiado tiempo en cada frase y conteste señalando la respuesta que mejor
-                        describa su situación presente.
-                     </p>
-        <p>Todos los campos son obligatorios.</p>
-        <div class="questions-container">
-             <h3 class="section-title">ANSIEDAD - ESTADO</h3>
-
-                <div class="question-card">
-                    <p>1. Me siento calmado</p>
-                    <div class="options">
-                    <label><input type="radio" name="q1" value="3"> Nada</label>
-                    <label><input type="radio" name="q1" value="2"> Algo</label>
-                    <label><input type="radio" name="q1" value="1"> Bastante</label>
-                    <label><input type="radio" name="q1" value="0"> Mucho</label>
-                    </div>
-                </div>
-
-
-                 <div class="question-card">
-                    <p>2. Me siento seguro</p>
-                    <div class="options">
-                    <label><input type="radio" name="q2" value="3"> Nada</label>
-                    <label><input type="radio" name="q2" value="2"> Algo</label>
-                    <label><input type="radio" name="q2" value="1"> Bastante</label>
-                    <label><input type="radio" name="q2" value="0"> Mucho</label>
-                    </div>
-                </div>
-               
-              
-                 <!-- Pregunta 3 -->
-                <div class="question-card">
-                <p>3. Estoy tenso</p>
-                <div class="options">
-                    <label><input type="radio" name="q3" value="0"> Nada</label>
-                    <label><input type="radio" name="q3" value="1"> Algo</label>
-                    <label><input type="radio" name="q3" value="2"> Bastante</label>
-                    <label><input type="radio" name="q3" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 4 -->
-                <div class="question-card">
-                <p>4. Estoy contrariado</p>
-                <div class="options">
-                    <label><input type="radio" name="q4" value="0"> Nada</label>
-                    <label><input type="radio" name="q4" value="1"> Algo</label>
-                    <label><input type="radio" name="q4" value="2"> Bastante</label>
-                    <label><input type="radio" name="q4" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 5 -->
-                <div class="question-card">
-                <p>5. Me siento cómodo (estoy a gusto)</p>
-                <div class="options">
-                    <label><input type="radio" name="q5" value="3"> Nada</label>
-                    <label><input type="radio" name="q5" value="2"> Algo</label>
-                    <label><input type="radio" name="q5" value="1"> Bastante</label>
-                    <label><input type="radio" name="q5" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 6 -->
-                <div class="question-card">
-                <p>6. Me siento alterado</p>
-                <div class="options">
-                    <label><input type="radio" name="q6" value="0"> Nada</label>
-                    <label><input type="radio" name="q6" value="1"> Algo</label>
-                    <label><input type="radio" name="q6" value="2"> Bastante</label>
-                    <label><input type="radio" name="q6" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 7 -->
-                <div class="question-card">
-                <p>7. Estoy preocupado ahora por posibles desgracias futuras</p>
-                <div class="options">
-                    <label><input type="radio" name="q7" value="0"> Nada</label>
-                    <label><input type="radio" name="q7" value="1"> Algo</label>
-                    <label><input type="radio" name="q7" value="2"> Bastante</label>
-                    <label><input type="radio" name="q7" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 8 -->
-                <div class="question-card">
-                <p>8. Me siento descansado</p>
-                <div class="options">
-                    <label><input type="radio" name="q8" value="3"> Nada</label>
-                    <label><input type="radio" name="q8" value="2"> Algo</label>
-                    <label><input type="radio" name="q8" value="1"> Bastante</label>
-                    <label><input type="radio" name="q8" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                  <!-- Pregunta 9 -->
-                <div class="question-card">
-                <p>9. Me siento angustiado</p>
-                <div class="options">
-                    <label><input type="radio" name="q9" value="0"> Nada</label>
-                    <label><input type="radio" name="q9" value="1"> Algo</label>
-                    <label><input type="radio" name="q9" value="2"> Bastante</label>
-                    <label><input type="radio" name="q9" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 10 -->
-                <div class="question-card">
-                <p>10. Me siento confortable</p>
-                <div class="options">
-                    <label><input type="radio" name="q10" value="3"> Nada</label>
-                    <label><input type="radio" name="q10" value="2"> Algo</label>
-                    <label><input type="radio" name="q10" value="1"> Bastante</label>
-                    <label><input type="radio" name="q10" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 11 -->
-                <div class="question-card">
-                <p>11. Tengo confianza en mí mismo</p>
-                <div class="options">
-                    <label><input type="radio" name="q11" value="3"> Nada</label>
-                    <label><input type="radio" name="q11" value="2"> Algo</label>
-                    <label><input type="radio" name="q11" value="1"> Bastante</label>
-                    <label><input type="radio" name="q11" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 12 -->
-                <div class="question-card">
-                <p>12. Me siento nervioso</p>
-                <div class="options">
-                    <label><input type="radio" name="q12" value="0"> Nada</label>
-                    <label><input type="radio" name="q12" value="1"> Algo</label>
-                    <label><input type="radio" name="q12" value="2"> Bastante</label>
-                    <label><input type="radio" name="q12" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 13 -->
-                <div class="question-card">
-                <p>13. Estoy desasosegado</p>
-                <div class="options">
-                    <label><input type="radio" name="q13" value="0"> Nada</label>
-                    <label><input type="radio" name="q13" value="1"> Algo</label>
-                    <label><input type="radio" name="q13" value="2"> Bastante</label>
-                    <label><input type="radio" name="q13" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 14 -->
-                <div class="question-card">
-                <p>14. Me siento muy «atado» (como oprimido)</p>
-                <div class="options">
-                    <label><input type="radio" name="q14" value="0"> Nada</label>
-                    <label><input type="radio" name="q14" value="1"> Algo</label>
-                    <label><input type="radio" name="q14" value="2"> Bastante</label>
-                    <label><input type="radio" name="q14" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 15 -->
-                <div class="question-card">
-                <p>15. Estoy relajado</p>
-                <div class="options">
-                    <label><input type="radio" name="q15" value="3"> Nada</label>
-                    <label><input type="radio" name="q15" value="2"> Algo</label>
-                    <label><input type="radio" name="q15" value="1"> Bastante</label>
-                    <label><input type="radio" name="q15" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                  <!-- Pregunta 16 -->
-                <div class="question-card">
-                <p>16. Me siento satisfecho</p>
-                <div class="options">
-                    <label><input type="radio" name="q16" value="3"> Nada</label>
-                    <label><input type="radio" name="q16" value="2"> Algo</label>
-                    <label><input type="radio" name="q16" value="1"> Bastante</label>
-                    <label><input type="radio" name="q16" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 17 -->
-                <div class="question-card">
-                <p>17. Estoy preocupado</p>
-                <div class="options">
-                    <label><input type="radio" name="q17" value="0"> Nada</label>
-                    <label><input type="radio" name="q17" value="1"> Algo</label>
-                    <label><input type="radio" name="q17" value="2"> Bastante</label>
-                    <label><input type="radio" name="q17" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 18 -->
-                <div class="question-card">
-                <p>18. Estoy aturdido y sobreexcitado</p>
-                <div class="options">
-                    <label><input type="radio" name="q18" value="0"> Nada</label>
-                    <label><input type="radio" name="q18" value="1"> Algo</label>
-                    <label><input type="radio" name="q18" value="2"> Bastante</label>
-                    <label><input type="radio" name="q18" value="3"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 19 -->
-                <div class="question-card">
-                <p>19. Me siento alegre</p>
-                <div class="options">
-                    <label><input type="radio" name="q19" value="3"> Nada</label>
-                    <label><input type="radio" name="q19" value="2"> Algo</label>
-                    <label><input type="radio" name="q19" value="1"> Bastante</label>
-                    <label><input type="radio" name="q19" value="0"> Mucho</label>
-                </div>
-                </div>
-
-                <!-- Pregunta 20 -->
-                <div class="question-card">
-                <p>20. En este momento me siento bien</p>
-                <div class="options">
-                    <label><input type="radio" name="q20" value="3"> Nada</label>
-                    <label><input type="radio" name="q20" value="2"> Algo</label>
-                    <label><input type="radio" name="q20" value="1"> Bastante</label>
-                    <label><input type="radio" name="q20" value="0"> Mucho</label>
-                </div>
-                </div>
-
-        </div>  
-        
-          <p><strong>Ansiedad-Rasgo</strong></p>
-                    <p>Instrucciones: Este cuestionario consta de unas frases que se utilizan corrientemente para 
-                        describirse a uno mismo. Lea cada frase y seleccione la puntuación (0 - 3) que indique mejor
-                        como se SIENTE USTED EN GENERAL, en la mayoria de las ocasiones. No hay respuestas buenas ni malas. 
-                        No emplee demasiado tiempo en cada frase y conteste señalando lo que mejor
-                        describa cómo se siente generalmente.
-                     </p>
-        <p>Todos los campos son obligatorios.</p>
-         <div class="questions-container">
-             <h3 class="section-title">ANSIEDAD - RASGO</h3>
-                <div class="question-card">
-                <p>21. Me siento bien</p>
-                <div class="options">
-                    <label><input type="radio" name="q21" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q21" value="2"> A veces</label>
-                    <label><input type="radio" name="q21" value="1"> A menudo</label>
-                    <label><input type="radio" name="q21" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>22. Me canso rápidamente</p>
-                <div class="options">
-                    <label><input type="radio" name="q22" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q22" value="1"> A veces</label>
-                    <label><input type="radio" name="q22" value="2"> A menudo</label>
-                    <label><input type="radio" name="q22" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>23. Siento ganas de llorar</p>
-                <div class="options">
-                    <label><input type="radio" name="q23" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q23" value="1"> A veces</label>
-                    <label><input type="radio" name="q23" value="2"> A menudo</label>
-                    <label><input type="radio" name="q23" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>24. Me gustaría ser tan feliz como otros</p>
-                <div class="options">
-                    <label><input type="radio" name="q24" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q24" value="1"> A veces</label>
-                    <label><input type="radio" name="q24" value="2"> A menudo</label>
-                    <label><input type="radio" name="q24" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>25. Pierdo oportunidades por no decidirme pronto</p>
-                <div class="options">
-                    <label><input type="radio" name="q25" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q25" value="1"> A veces</label>
-                    <label><input type="radio" name="q25" value="2"> A menudo</label>
-                    <label><input type="radio" name="q25" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>26. Me siento descansado</p>
-                <div class="options">
-                    <label><input type="radio" name="q26" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q26" value="2"> A veces</label>
-                    <label><input type="radio" name="q26" value="1"> A menudo</label>
-                    <label><input type="radio" name="q26" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>27. Soy una persona tranquila, serena y sosegada</p>
-                <div class="options">
-                    <label><input type="radio" name="q27" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q27" value="2"> A veces</label>
-                    <label><input type="radio" name="q27" value="1"> A menudo</label>
-                    <label><input type="radio" name="q27" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>28. Veo que las dificultades se amontonan y no puedo con ellas</p>
-                <div class="options">
-                    <label><input type="radio" name="q28" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q28" value="1"> A veces</label>
-                    <label><input type="radio" name="q28" value="2"> A menudo</label>
-                    <label><input type="radio" name="q28" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>29. Me preocupo demasiado por cosas sin importancia</p>
-                <div class="options">
-                    <label><input type="radio" name="q29" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q29" value="1"> A veces</label>
-                    <label><input type="radio" name="q29" value="2"> A menudo</label>
-                    <label><input type="radio" name="q29" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>30. Soy feliz</p>
-                <div class="options">
-                    <label><input type="radio" name="q30" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q30" value="2"> A veces</label>
-                    <label><input type="radio" name="q30" value="1"> A menudo</label>
-                    <label><input type="radio" name="q30" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>31. Suelo tomar las cosas demasiado seriamente</p>
-                <div class="options">
-                    <label><input type="radio" name="q31" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q31" value="1"> A veces</label>
-                    <label><input type="radio" name="q31" value="2"> A menudo</label>
-                    <label><input type="radio" name="q31" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>32. Me falta confianza en mí mismo</p>
-                <div class="options">
-                    <label><input type="radio" name="q32" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q32" value="1"> A veces</label>
-                    <label><input type="radio" name="q32" value="2"> A menudo</label>
-                    <label><input type="radio" name="q32" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>33. Me siento seguro</p>
-                <div class="options">
-                    <label><input type="radio" name="q33" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q33" value="2"> A veces</label>
-                    <label><input type="radio" name="q33" value="1"> A menudo</label>
-                    <label><input type="radio" name="q33" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>34. No suelo afrontar las crisis o dificultades</p>
-                <div class="options">
-                    <label><input type="radio" name="q34" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q34" value="1"> A veces</label>
-                    <label><input type="radio" name="q34" value="2"> A menudo</label>
-                    <label><input type="radio" name="q34" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>35. Me siento triste (melancólico)</p>
-                <div class="options">
-                    <label><input type="radio" name="q35" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q35" value="1"> A veces</label>
-                    <label><input type="radio" name="q35" value="2"> A menudo</label>
-                    <label><input type="radio" name="q35" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>36. Estoy satisfecho</p>
-                <div class="options">
-                    <label><input type="radio" name="q36" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q36" value="2"> A veces</label>
-                    <label><input type="radio" name="q36" value="1"> A menudo</label>
-                    <label><input type="radio" name="q36" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>37. Me rondan y molestan pensamientos sin importancia</p>
-                <div class="options">
-                    <label><input type="radio" name="q37" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q37" value="1"> A veces</label>
-                    <label><input type="radio" name="q37" value="2"> A menudo</label>
-                    <label><input type="radio" name="q37" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>38. Me afectan tanto los desengaños que no puedo olvidarlos</p>
-                <div class="options">
-                    <label><input type="radio" name="q38" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q38" value="1"> A veces</label>
-                    <label><input type="radio" name="q38" value="2"> A menudo</label>
-                    <label><input type="radio" name="q38" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>39. Soy una persona estable</p>
-                <div class="options">
-                    <label><input type="radio" name="q39" value="3"> Casi Nunca</label>
-                    <label><input type="radio" name="q39" value="2"> A veces</label>
-                    <label><input type="radio" name="q39" value="1"> A menudo</label>
-                    <label><input type="radio" name="q39" value="0"> Casi siempre</label>
-                </div>
-                </div>
-
-                <div class="question-card">
-                <p>40. Cuando pienso sobre asuntos y preocupaciones actuales me pongo tenso y agitado</p>
-                <div class="options">
-                    <label><input type="radio" name="q40" value="0"> Casi Nunca</label>
-                    <label><input type="radio" name="q40" value="1"> A veces</label>
-                    <label><input type="radio" name="q40" value="2"> A menudo</label>
-                    <label><input type="radio" name="q40" value="3"> Casi siempre</label>
-                </div>
-                </div>
-
-
-        </div>   
-        
-            
-
-
-           
-                <button id="submitBtn">Enviar</button>
-            
-        </form>
-    </section>
-</div>
-
-<!-- 🔹 MODAL RESULTADO -->
-<div id="modalResultado" class="modal">
-  <div class="modal-content">
-    <span class="close-btn">&times;</span>
-    <div id="resultadoContenido"></div>
+<!-- Barra de progreso sticky -->
+<div class="test-progress-bar" id="progress-bar" role="progressbar"
+     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  <div class="test-progress-bar__inner">
+    <span class="test-progress-bar__label">Progreso</span>
+    <div class="test-progress-bar__track">
+      <div class="test-progress-bar__fill" id="progress-fill"></div>
+    </div>
+    <span class="test-progress-bar__pct" id="progress-pct">0%</span>
   </div>
 </div>
-    
- <!-- Footer -->
-    <footer  >
-    <div class="container">
-      <div class="row mb-4">
-        <div class="col-md-3"><h5>ThomyBot</h5><p>Asistente virtual con IA 24/7.</p></div>
-        <div class="col-md-3">
-          <h6>ThomyBot</h6>
-          <ul class="list-unstyled">
-           <li><a href="{{ url_for('home') }}#inicio" class="text-white text-decoration-none">Inicio</a></li>
-            <li><a href="{{ url_for('home') }}#Servicios" class="text-white text-decoration-none">Servicios</a></li>
-            <li><a href="{{ url_for('home') }}#test" class="text-white text-decoration-none">Test Emocionales</a></li>
-            <li><a href="{{ url_for('home') }}#testimonios" class="text-white text-decoration-none">Testimonios</a></li>
-           
-          </ul>
+
+<!-- ══════════════════════════════════════
+     CUERPO DEL TEST
+     ══════════════════════════════════════ -->
+<main class="test-body">
+  <form id="testForm" novalidate>
+
+    <!-- ── Datos del participante ── -->
+    <div class="participant-card">
+      <div class="participant-card__title">
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        Datos del participante
+      </div>
+
+      <div class="participant-card__grid">
+
+        <div class="form-field">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required
+                 placeholder="Ej: Ana García" autocomplete="name">
         </div>
-       
-        <div class="col-md-3">
-          <h6>Legal</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('terminos') }}">Términos</a></li>
-            <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
-          </ul>
+
+        <div class="form-field">
+          <label for="edad">Edad</label>
+          <input type="number" id="edad" name="edad" required
+                 min="10" max="100" placeholder="Ej: 25">
         </div>
-         <div class="col-md-3">
-            <h6>Contacto</h6>
-            <ul class="list-unstyled">
-              <li class="mb-2">
-                <i class="bi bi-envelope-fill me-2"></i>
-                <a href="mailto:thomybot@gmail.com" class="text-white text-decoration-none">ptpachecop@unadvirtual.edu.co</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-telephone-fill me-2"></i>
-                <a href="tel:+573001112233" class="text-white text-decoration-none">+57 314 876 2031</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-geo-alt-fill me-2"></i>
-                <span>Colombia</span>
-              </li>
-            </ul>
+
+        <div class="form-field form-field--radio">
+          <label>Género</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="genero" value="masculino" required>
+              Masculino
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="genero" value="femenino">
+              Femenino
+            </label>
           </div>
+        </div>
 
       </div>
-      <div class="text-center small mt-4">© 2025 ThomyBot. Todos los derechos reservados.</div>
     </div>
-  </footer>
-<script src="../static/js/test_ansiedad.js"></script> 
+
+    <!-- ── SECCIÓN 1: Ansiedad Estado ── -->
+    <div class="questions-section" id="section-estado">
+      <div class="questions-section__header">
+        <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+        <h3>Parte 1 — Ansiedad Estado (A/E)</h3>
+      </div>
+      <div class="questions-section__instructions">
+        <p>
+          Lea cada frase y seleccione la opción que indique mejor cómo se
+          <strong>siente usted ahora mismo, en este momento</strong>.
+          No hay respuestas buenas ni malas. No emplee demasiado tiempo en cada frase.
+        </p>
+      </div>
+      <div class="questions-list" id="questions-estado">
+
+        <!-- Las preguntas se generan dinámicamente por JS -->
+
+      </div>
+    </div>
+
+    <!-- ── SECCIÓN 2: Ansiedad Rasgo ── -->
+    <div class="questions-section" id="section-rasgo">
+      <div class="questions-section__header">
+        <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+        <h3>Parte 2 — Ansiedad Rasgo (A/R)</h3>
+      </div>
+      <div class="questions-section__instructions">
+        <p>
+          Lea cada frase y seleccione la opción que indique mejor cómo se siente
+          <strong>usted en general, en la mayoría de las ocasiones</strong>.
+          No hay respuestas buenas ni malas.
+        </p>
+      </div>
+      <div class="questions-list" id="questions-rasgo">
+
+        <!-- Las preguntas se generan dinámicamente por JS -->
+
+      </div>
+    </div>
+
+    <!-- ── Botón enviar ── -->
+    <div class="test-submit-wrap">
+      <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+        <i class="bi bi-send-fill" aria-hidden="true"></i>
+        Ver mi resultado
+      </button>
+    </div>
+
+  </form>
+</main>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>ThomyBot</h3>
+        <p>Asistente virtual de apoyo emocional disponible 24/7.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}#inicio">Inicio</a></li>
+          <li><a href="{{ url_for('home') }}#tests">Tests</a></li>
+          <li><a href="{{ url_for('chat_page') }}">Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="{{ url_for('terminos') }}">Términos de uso</a></li>
+          <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>
+            <a href="mailto:ptpachecop@unadvirtual.edu.co">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              ptpachecop@unadvirtual.edu.co
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ThomyBot. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     MODAL DE RESULTADO
+     ══════════════════════════════════════ -->
+<div class="result-modal-overlay" id="resultModal" role="dialog"
+     aria-modal="true" aria-labelledby="modal-title">
+  <div class="result-modal">
+
+    <button class="result-modal__close" id="modalClose" aria-label="Cerrar resultado">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+
+    <!-- Icono dinámico -->
+    <div class="result-modal__icon" id="modalIcon" aria-hidden="true">
+      <i class="bi bi-clipboard-check-fill"></i>
+    </div>
+
+    <h2 id="modal-title">Resultado del Test STAI</h2>
+
+    <!-- Nombre -->
+    <p id="modalNombre" style="font-weight:600; color:var(--navy); margin-bottom:var(--sp-5);"></p>
+
+    <!-- Tarjetas de puntaje -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); margin-bottom:var(--sp-6);">
+
+      <div style="background:var(--surface-2); border-radius:var(--r-lg); padding:var(--sp-5); text-align:center; border:1px solid var(--border);">
+        <div style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); margin-bottom:var(--sp-2);">Ansiedad Estado</div>
+        <div class="result-modal__score" id="scoreEstado" style="font-size:2.2rem;">—</div>
+        <div style="font-size:0.78rem; color:var(--text-3);">puntos</div>
+        <div id="catEstado" style="font-size:0.85rem; font-weight:600; color:var(--blue); margin-top:var(--sp-2);"></div>
+      </div>
+
+      <div style="background:var(--surface-2); border-radius:var(--r-lg); padding:var(--sp-5); text-align:center; border:1px solid var(--border);">
+        <div style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); margin-bottom:var(--sp-2);">Ansiedad Rasgo</div>
+        <div class="result-modal__score" id="scoreRasgo" style="font-size:2.2rem;">—</div>
+        <div style="font-size:0.78rem; color:var(--text-3);">puntos</div>
+        <div id="catRasgo" style="font-size:0.85rem; font-weight:600; color:var(--blue); margin-top:var(--sp-2);"></div>
+      </div>
+
+    </div>
+
+    <!-- Interpretación -->
+    <div style="background:var(--bg); border-radius:var(--r-lg); padding:var(--sp-5); margin-bottom:var(--sp-6); text-align:left; border:1px solid var(--border);">
+      <p style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); margin-bottom:var(--sp-3);">Interpretación</p>
+      <p id="modalInterpretacion" style="font-size:0.875rem; color:var(--text-2); line-height:1.75; margin:0;"></p>
+    </div>
+
+    <!-- Alerta de riesgo (si aplica) -->
+    <div id="modalAlerta" style="display:none; background:#FDEDEC; border:1px solid #F1948A; border-radius:var(--r-md); padding:var(--sp-4); margin-bottom:var(--sp-6); font-size:0.88rem; color:#922B21; line-height:1.6;">
+      <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+      <span id="modalAlertaText"></span>
+    </div>
+
+    <div class="result-modal__actions">
+      <a href="{{ url_for('chat_page') }}" class="btn btn-primary">
+        <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+        Hablar con ThomyBot
+      </a>
+      <button type="button" class="btn btn-ghost" id="modalReset">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        Repetir test
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+     ══════════════════════════════════════ -->
+<script>
+  /* ════════════════════════════════════════
+     DATOS DE LAS PREGUNTAS
+     ════════════════════════════════════════ */
+
+  // Preguntas A/E (1-20): opciones Nada/Algo/Bastante/Mucho
+  // Inversas (positivas): puntaje invertido 3,2,1,0
+  // Directas (negativas): puntaje directo 0,1,2,3
+  const preguntasEstado = [
+    { num: 1,  texto: "Me siento calmado",                                          inversa: true  },
+    { num: 2,  texto: "Me siento seguro",                                           inversa: true  },
+    { num: 3,  texto: "Estoy tenso",                                                inversa: false },
+    { num: 4,  texto: "Estoy contrariado",                                          inversa: false },
+    { num: 5,  texto: "Me siento cómodo (estoy a gusto)",                           inversa: true  },
+    { num: 6,  texto: "Me siento alterado",                                         inversa: false },
+    { num: 7,  texto: "Estoy preocupado ahora por posibles desgracias futuras",     inversa: false },
+    { num: 8,  texto: "Me siento descansado",                                       inversa: true  },
+    { num: 9,  texto: "Me siento angustiado",                                       inversa: false },
+    { num: 10, texto: "Me siento confortable",                                      inversa: true  },
+    { num: 11, texto: "Tengo confianza en mí mismo",                               inversa: true  },
+    { num: 12, texto: "Me siento nervioso",                                         inversa: false },
+    { num: 13, texto: "Estoy desasosegado",                                         inversa: false },
+    { num: 14, texto: "Me siento muy «atado» (como oprimido)",                      inversa: false },
+    { num: 15, texto: "Estoy relajado",                                             inversa: true  },
+    { num: 16, texto: "Me siento satisfecho",                                       inversa: true  },
+    { num: 17, texto: "Estoy preocupado",                                           inversa: false },
+    { num: 18, texto: "Me siento aturdido y sobreexcitado",                        inversa: false },
+    { num: 19, texto: "Me siento alegre",                                           inversa: true  },
+    { num: 20, texto: "En este momento me siento bien",                             inversa: true  },
+  ];
+
+  // Preguntas A/R (21-40): opciones Casi nunca/A veces/A menudo/Casi siempre
+  const preguntasRasgo = [
+    { num: 21, texto: "Me siento bien",                                                                   inversa: true  },
+    { num: 22, texto: "Me canso rápidamente",                                                             inversa: false },
+    { num: 23, texto: "Siento ganas de llorar",                                                           inversa: false },
+    { num: 24, texto: "Me gustaría ser tan feliz como otros",                                             inversa: false },
+    { num: 25, texto: "Pierdo oportunidades por no decidirme pronto",                                     inversa: false },
+    { num: 26, texto: "Me siento descansado",                                                             inversa: true  },
+    { num: 27, texto: "Soy una persona tranquila, serena y sosegada",                                     inversa: true  },
+    { num: 28, texto: "Veo que las dificultades se amontonan y no puedo con ellas",                      inversa: false },
+    { num: 29, texto: "Me preocupo demasiado por cosas sin importancia",                                  inversa: false },
+    { num: 30, texto: "Soy feliz",                                                                        inversa: true  },
+    { num: 31, texto: "Suelo tomar las cosas demasiado seriamente",                                       inversa: false },
+    { num: 32, texto: "Me falta confianza en mí mismo",                                                  inversa: false },
+    { num: 33, texto: "Me siento seguro",                                                                 inversa: true  },
+    { num: 34, texto: "No suelo afrontar las crisis o dificultades",                                      inversa: false },
+    { num: 35, texto: "Me siento triste (melancólico)",                                                   inversa: false },
+    { num: 36, texto: "Estoy satisfecho",                                                                 inversa: true  },
+    { num: 37, texto: "Me rondan y molestan pensamientos sin importancia",                                 inversa: false },
+    { num: 38, texto: "Me afectan tanto los desengaños que no puedo olvidarlos",                          inversa: false },
+    { num: 39, texto: "Soy una persona estable",                                                          inversa: true  },
+    { num: 40, texto: "Cuando pienso sobre asuntos y preocupaciones actuales me pongo tenso y agitado",   inversa: false },
+  ];
+
+  /* ════════════════════════════════════════
+     RENDER DE PREGUNTAS
+     ════════════════════════════════════════ */
+  function renderPreguntas(preguntas, containerId, opciones) {
+    const container = document.getElementById(containerId);
+    preguntas.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'question-item';
+      item.id = `item-q${p.num}`;
+
+      // Valores según si la pregunta es inversa o directa
+      const vals = p.inversa ? [3, 2, 1, 0] : [0, 1, 2, 3];
+
+      const optionsHtml = opciones.map((label, i) => `
+        <label class="q-option-label" title="${label}">
+          <input type="radio" name="q${p.num}" value="${vals[i]}"
+                 onchange="onAnswered(${p.num})">
+          <span class="q-option-pill">${label}</span>
+        </label>
+      `).join('');
+
+      item.innerHTML = `
+        <div class="question-num" id="num-q${p.num}">${p.num}</div>
+        <div class="question-text">${p.texto}</div>
+        <div class="question-options">${optionsHtml}</div>
+      `;
+      container.appendChild(item);
+    });
+  }
+
+  const opcionesEstado = ['Nada', 'Algo', 'Bastante', 'Mucho'];
+  const opcionesRasgo  = ['Casi nunca', 'A veces', 'A menudo', 'Casi siempre'];
+
+  renderPreguntas(preguntasEstado, 'questions-estado', opcionesEstado);
+  renderPreguntas(preguntasRasgo,  'questions-rasgo',  opcionesRasgo);
+
+  /* ════════════════════════════════════════
+     BARRA DE PROGRESO
+     ════════════════════════════════════════ */
+  const TOTAL = 40;
+  let answered = new Set();
+
+  function onAnswered(num) {
+    answered.add(num);
+    document.getElementById(`item-q${num}`).classList.add('answered');
+    document.getElementById(`num-q${num}`).style.background  = 'var(--blue)';
+    document.getElementById(`num-q${num}`).style.borderColor  = 'var(--blue)';
+    document.getElementById(`num-q${num}`).style.color        = 'white';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((answered.size / TOTAL) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent  = pct + '%';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+  }
+
+  // Mostrar barra sticky al hacer scroll
+  const progressBar = document.getElementById('progress-bar');
+  const header      = document.querySelector('.test-page-header');
+  window.addEventListener('scroll', () => {
+    const headerBottom = header.getBoundingClientRect().bottom;
+    progressBar.classList.toggle('visible', headerBottom < 0);
+  }, { passive: true });
+
+  /* ════════════════════════════════════════
+     TABLAS DE INTERPRETACIÓN
+     ════════════════════════════════════════ */
+  const tablas = {
+    adulto: {
+      masculino: {
+        AE: [
+          { rango: [29, 60], categoria: "Alta" },
+          { rango: [20, 28], categoria: "Sobre el promedio" },
+          { rango: [19, 19], categoria: "Promedio" },
+          { rango: [14, 18], categoria: "Tendencia al promedio" },
+          { rango: [0,  13], categoria: "Baja" }
+        ],
+        AR: [
+          { rango: [26, 60], categoria: "Alta" },
+          { rango: [20, 25], categoria: "Sobre el promedio" },
+          { rango: [19, 19], categoria: "Promedio" },
+          { rango: [14, 18], categoria: "Tendencia al promedio" },
+          { rango: [0,  13], categoria: "Baja" }
+        ]
+      },
+      femenino: {
+        AE: [
+          { rango: [32, 60], categoria: "Alta" },
+          { rango: [23, 31], categoria: "Sobre el promedio" },
+          { rango: [20, 22], categoria: "Promedio" },
+          { rango: [15, 19], categoria: "Tendencia al promedio" },
+          { rango: [0,  14], categoria: "Baja" }
+        ],
+        AR: [
+          { rango: [33, 60], categoria: "Alta" },
+          { rango: [26, 32], categoria: "Sobre el promedio" },
+          { rango: [24, 25], categoria: "Promedio" },
+          { rango: [17, 23], categoria: "Tendencia al promedio" },
+          { rango: [0,  16], categoria: "Baja" }
+        ]
+      }
+    },
+    adolescente: {
+      masculino: {
+        AE: [
+          { rango: [32, 60], categoria: "Alta" },
+          { rango: [22, 31], categoria: "Sobre el promedio" },
+          { rango: [20, 20], categoria: "Promedio" },
+          { rango: [13, 19], categoria: "Tendencia al promedio" },
+          { rango: [0,  12], categoria: "Baja" }
+        ],
+        AR: [
+          { rango: [27, 60], categoria: "Alta" },
+          { rango: [21, 26], categoria: "Sobre el promedio" },
+          { rango: [20, 20], categoria: "Promedio" },
+          { rango: [15, 19], categoria: "Tendencia al promedio" },
+          { rango: [0,  14], categoria: "Baja" }
+        ]
+      },
+      femenino: {
+        AE: [
+          { rango: [33, 60], categoria: "Alta" },
+          { rango: [23, 32], categoria: "Sobre el promedio" },
+          { rango: [21, 22], categoria: "Promedio" },
+          { rango: [16, 20], categoria: "Tendencia al promedio" },
+          { rango: [0,  15], categoria: "Baja" }
+        ],
+        AR: [
+          { rango: [33, 60], categoria: "Alta" },
+          { rango: [26, 32], categoria: "Sobre el promedio" },
+          { rango: [22, 25], categoria: "Promedio" },
+          { rango: [17, 21], categoria: "Tendencia al promedio" },
+          { rango: [0,  16], categoria: "Baja" }
+        ]
+      }
+    }
+  };
+
+  const explicaciones = {
+    "Baja":                  "Indica un nivel bajo de ansiedad. La persona suele manejar bien las situaciones estresantes y mantiene la calma.",
+    "Tendencia al promedio": "Sugiere una ligera tendencia hacia la ansiedad en ciertos contextos, pero generalmente dentro de los rangos normales.",
+    "Promedio":              "Refleja un nivel típico de ansiedad. Puede experimentar preocupación o tensión en circunstancias específicas.",
+    "Sobre el promedio":     "Indica que la persona puede sentirse ansiosa con frecuencia y podría beneficiarse de estrategias de manejo del estrés.",
+    "Alta":                  "Sugiere un nivel elevado de ansiedad. Es recomendable evaluar posibles factores de estrés y considerar apoyo psicológico."
+  };
+
+  function obtenerCategoria(valor, tabla) {
+    for (const item of tabla) {
+      if (valor >= item.rango[0] && valor <= item.rango[1]) return item.categoria;
+    }
+    return "Sin categoría";
+  }
+
+  /* ════════════════════════════════════════
+     ENVÍO DEL FORMULARIO
+     ════════════════════════════════════════ */
+  document.getElementById('testForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const edad   = parseInt(document.getElementById('edad').value);
+    const genero = document.querySelector('input[name="genero"]:checked')?.value;
+
+    if (!nombre || !edad || !genero) {
+      showValidationError('Por favor completa todos los datos del participante.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    let totalEstado = 0;
+    let totalRasgo  = 0;
+    let primerFaltante = null;
+
+    for (let i = 1; i <= 40; i++) {
+      const resp = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!resp) {
+        if (!primerFaltante) primerFaltante = i;
+      } else {
+        if (i <= 20) totalEstado += parseInt(resp.value);
+        else         totalRasgo  += parseInt(resp.value);
+      }
+    }
+
+    if (primerFaltante) {
+      showValidationError(`Por favor responde todas las preguntas. Falta la pregunta ${primerFaltante}.`);
+      document.getElementById(`item-q${primerFaltante}`)
+        .scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Determinar grupo
+    const grupo = edad >= 18 ? 'adulto' : 'adolescente';
+    const catEstado = obtenerCategoria(totalEstado, tablas[grupo][genero].AE);
+    const catRasgo  = obtenerCategoria(totalRasgo,  tablas[grupo][genero].AR);
+
+    // Icono según nivel más alto
+    const niveles = ['Baja', 'Tendencia al promedio', 'Promedio', 'Sobre el promedio', 'Alta'];
+    const maxNivel = niveles[Math.max(niveles.indexOf(catEstado), niveles.indexOf(catRasgo))];
+    const iconMap  = {
+      'Baja':                  { cls: 'result-modal__icon--ok',    icon: 'bi-emoji-smile-fill' },
+      'Tendencia al promedio': { cls: 'result-modal__icon--ok',    icon: 'bi-emoji-smile' },
+      'Promedio':              { cls: 'result-modal__icon--warn',   icon: 'bi-emoji-neutral-fill' },
+      'Sobre el promedio':     { cls: 'result-modal__icon--warn',   icon: 'bi-emoji-frown' },
+      'Alta':                  { cls: 'result-modal__icon--alert',  icon: 'bi-exclamation-triangle-fill' },
+    };
+
+    const iconData = iconMap[maxNivel] || iconMap['Promedio'];
+    const iconEl   = document.getElementById('modalIcon');
+    iconEl.className = `result-modal__icon ${iconData.cls}`;
+    iconEl.innerHTML = `<i class="bi ${iconData.icon}" aria-hidden="true"></i>`;
+
+    // Rellenar modal
+    document.getElementById('modalNombre').textContent = `Resultado para ${nombre}, ${edad} años`;
+    document.getElementById('scoreEstado').textContent  = totalEstado;
+    document.getElementById('scoreRasgo').textContent   = totalRasgo;
+    document.getElementById('catEstado').textContent    = catEstado;
+    document.getElementById('catRasgo').textContent     = catRasgo;
+    document.getElementById('modalInterpretacion').textContent = explicaciones[maxNivel] || '';
+
+    // Alerta si A/E Alta o A/R Alta
+    const alertEl   = document.getElementById('modalAlerta');
+    const alertText = document.getElementById('modalAlertaText');
+    if (maxNivel === 'Alta') {
+      alertText.textContent = 'Se detectó un nivel elevado de ansiedad. Te recomendamos hablar con un profesional de salud mental o contactar una línea de apoyo.';
+      alertEl.style.display = 'flex';
+      alertEl.style.gap     = 'var(--sp-2)';
+    } else {
+      alertEl.style.display = 'none';
+    }
+
+    // Mostrar modal
+    document.getElementById('resultModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  /* ── Cerrar modal ── */
+  function closeModal() {
+    document.getElementById('resultModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+
+  document.getElementById('resultModal').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.getElementById('modalReset').addEventListener('click', function () {
+    closeModal();
+    document.getElementById('testForm').reset();
+    answered.clear();
+    document.querySelectorAll('.question-item').forEach(el => el.classList.remove('answered'));
+    document.querySelectorAll('.question-num').forEach(el => {
+      el.style.background   = '';
+      el.style.borderColor  = '';
+      el.style.color        = '';
+    });
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── Mensaje de validación inline ── */
+  function showValidationError(msg) {
+    let el = document.getElementById('validation-msg');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'validation-msg';
+      el.style.cssText = 'background:#FDEDEC; border:1px solid #F1948A; border-radius:var(--r-md); padding:var(--sp-3) var(--sp-4); font-size:0.88rem; color:#922B21; margin-bottom:var(--sp-5); display:flex; align-items:center; gap:var(--sp-2);';
+      document.querySelector('.participant-card').after(el);
+    }
+    el.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${msg}`;
+    el.style.display = 'flex';
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  /* ── Escape cierra modal ── */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
 </body>
 </html>

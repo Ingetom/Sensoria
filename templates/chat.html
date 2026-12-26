@@ -1,151 +1,537 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thomy - Asistente Virtual</title>
-  <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo.png') }}" type="image/x-icon" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ThomyBot — Conversa con tu asistente de apoyo emocional">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Chat — ThomyBot</title>
 
-  <!-- Estilos -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Remix Icons para el chat -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+
+  <style>
+    /* ── Botón hamburguesa en móvil para sidebar ── */
+    .chat-sidebar-toggle {
+      display: none;
+      position: fixed;
+      top: var(--sp-4);
+      left: var(--sp-4);
+      z-index: 200;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-md);
+      background: var(--color-navy);
+      color: white;
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+      transition: background var(--t-fast);
+    }
+    .chat-sidebar-toggle:hover { background: var(--color-sky); }
+
+    /* Overlay sidebar móvil */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(27,79,114,0.45);
+      z-index: 150;
+    }
+    .sidebar-overlay.visible { display: block; }
+
+    @media (max-width: 768px) {
+      html, body { overflow: auto; }
+
+      .chat-layout { flex-direction: column; height: 100dvh; }
+
+      .chat-sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 160;
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform var(--t-base);
+      }
+      .chat-sidebar.open { transform: translateX(0); }
+
+      .chat-sidebar-toggle { display: flex; }
+
+      .chat-topbar { padding-left: 64px; }
+    }
+
+    /* Mensaje de bienvenida centrado cuando no hay mensajes */
+    .chat-welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      text-align: center;
+      gap: var(--sp-4);
+      padding: var(--sp-8);
+      animation: fadeUp 0.5s ease-out both;
+    }
+    .chat-welcome__avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      margin-bottom: var(--sp-2);
+    }
+    .chat-welcome__avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .chat-welcome h2 {
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-navy);
+    }
+    .chat-welcome p {
+      font-size: 0.875rem;
+      color: var(--color-text-2);
+      max-width: 320px;
+      line-height: 1.7;
+    }
+    .chat-welcome__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      justify-content: center;
+      margin-top: var(--sp-2);
+    }
+    .chat-welcome__chip {
+      font-size: 0.8rem;
+      padding: var(--sp-2) var(--sp-4);
+      border-radius: var(--r-md);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: var(--color-sky);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    }
+    .chat-welcome__chip:hover {
+      background: var(--color-sky);
+      color: white;
+      border-color: var(--color-sky);
+    }
+
+    /* Ajuste del chat-messages cuando hay mensajes */
+    .chat-messages { background: var(--color-bg); }
+
+    /* Mensaje de timestamp */
+    .message-time {
+      font-size: 0.7rem;
+      color: var(--color-text-3);
+      margin-top: var(--sp-1);
+      padding: 0 var(--sp-1);
+    }
+    .message--bot  .message-time { text-align: left;  padding-left: 44px; }
+    .message--user .message-time { text-align: right; }
+
+    /* Indicador de escritura */
+    .typing-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--sp-3);
+    }
+    .typing-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+    .typing-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
 </head>
-
 <body>
-  <div class="dashboard">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar__logo">
 
-        <h2>ThomyBot</h2>
-      </div>
-      <ul class="sidebar__menu">
+<!-- Botón hamburguesa móvil -->
+<button class="chat-sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menú lateral">
+  <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+</button>
+
+<!-- Overlay móvil -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="chat-layout">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+       ══════════════════════════════════════ -->
+  <aside class="chat-sidebar" id="chat-sidebar" aria-label="Panel lateral">
+
+    <!-- Logo -->
+    <div class="chat-sidebar__logo">
+      <div class="chat-sidebar__logo-icon" aria-hidden="true">T</div>
+      <span>ThomyBot</span>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="chat-sidebar__nav" aria-label="Navegación del chat">
+      <ul>
         <li>
           <a href="{{ url_for('home') }}">
-            <i class="ri-home-4-line"></i> Inicio
+            <i class="ri-home-4-line" aria-hidden="true"></i>
+            Inicio
           </a>
         </li>
         <li>
-          <a href="{{ url_for('chat_page') }}">
-            <i class="ri-chat-3-line"></i> Chat
+          <a href="{{ url_for('chat_page') }}" class="active" aria-current="page">
+            <i class="ri-chat-3-line" aria-hidden="true"></i>
+            Chat
           </a>
         </li>
+        <li>
+          <a href="{{ url_for('test_depresion') }}">
+            <i class="ri-clipboard-line" aria-hidden="true"></i>
+            Test Depresión
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('test_ansiedad') }}">
+            <i class="ri-bar-chart-line" aria-hidden="true"></i>
+            Test Ansiedad
+          </a>
+        </li>
+      </ul>
+    </nav>
 
+    <!-- Footer del sidebar -->
+    <div class="chat-sidebar__footer">
+      <p class="chat-sidebar__disclaimer">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        ThomyBot no reemplaza a un profesional de salud mental. Si estás en crisis, llama a una línea de ayuda.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       ÁREA PRINCIPAL DEL CHAT
+       ══════════════════════════════════════ -->
+  <main class="chat-main" aria-label="Área de chat">
+
+    <!-- Topbar -->
+    <header class="chat-topbar">
+      <div class="chat-topbar__bot-info">
+        <div class="chat-topbar__avatar">
+          <img src="{{ url_for('static', filename='img/logo.png') }}"
+               alt="Avatar de ThomyBot"
+               width="42" height="42">
+        </div>
+        <div>
+          <div class="chat-topbar__name">ThomyBot</div>
+          <div class="chat-topbar__status">En línea</div>
+        </div>
+      </div>
+
+      <!-- Acciones del topbar -->
+      <div style="display:flex; gap:var(--sp-2); align-items:center;">
+        <button id="mute-button"
+                title="Silenciar / activar voz"
+                aria-label="Silenciar respuestas de voz"
+                style="width:34px; height:34px; border-radius:var(--r-md); border:1px solid var(--color-border); background:var(--color-bg); color:var(--color-text-2); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; transition:background var(--t-fast), color var(--t-fast);">
+          <i class="ri-volume-up-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mensajes / Bienvenida -->
+    <div id="chat-area" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+
+      <!-- Pantalla de bienvenida (se oculta al enviar el 1er mensaje) -->
+      <div class="chat-welcome" id="chat-welcome">
+        <div class="chat-welcome__avatar">
+          <img src="{{ url_for('static', filename='img/logo.png') }}"
+               alt="ThomyBot"
+               width="72" height="72">
+        </div>
+        <h2>Hola, soy ThomyBot</h2>
+        <p>
+          Estoy aquí para escucharte y acompañarte. Puedes escribir cómo te sientes,
+          o empezar con una de estas sugerencias:
+        </p>
+        <div class="chat-welcome__chips">
+          <button class="chat-welcome__chip" onclick="sendQuickMessage('Hola, ¿cómo puedes ayudarme?')">
+            ¿Cómo puedes ayudarme?
+          </button>
+          <button class="chat-welcome__chip" onclick="sendQuickMessage('Me siento ansioso últimamente')">
+            Me siento ansioso
+          </button>
+          <button class="chat-welcome__chip" onclick="sendQuickMessage('Quiero hacer el test de depresión')">
+            Quiero hacer un test
+          </button>
+          <button class="chat-welcome__chip" onclick="sendQuickMessage('No me siento bien emocionalmente')">
+            No me siento bien
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de mensajes (oculta inicialmente) -->
+      <ul id="chat-box" class="chat-messages" style="display:none;" aria-live="polite" aria-label="Mensajes del chat">
+        <!-- Los mensajes se insertan dinámicamente -->
       </ul>
 
-    </aside>
+    </div>
 
-    <!-- Contenido principal -->
-    <main class="main__content">
-      <header class="topbar">
+    <!-- Indicador de escritura -->
+    <div id="typing-indicator" style="display:none; padding:0 var(--sp-6) var(--sp-3);">
+      <div class="typing-wrap">
+        <div class="typing-avatar">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" aria-hidden="true" width="36" height="36">
+        </div>
+        <div class="typing-indicator" aria-label="ThomyBot está escribiendo">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <form class="chat-input-form" id="chat-form" onsubmit="event.preventDefault(); sendMessage();"
+            aria-label="Formulario de chat">
+        <!-- Botón micrófono -->
+        <button type="button"
+                id="mic-button"
+                class="chat-input-btn chat-input-btn--icon"
+                title="Activar micrófono"
+                aria-label="Activar entrada de voz">
+          <i class="ri-mic-line" aria-hidden="true"></i>
+        </button>
+
+        <input type="text"
+               id="user-input"
+               placeholder="Escribe tu mensaje..."
+               autocomplete="off"
+               aria-label="Escribe tu mensaje">
+
+        <!-- Botón enviar -->
+        <button type="submit"
+                class="chat-input-btn chat-input-btn--send"
+                aria-label="Enviar mensaje">
+          <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <p class="chat-disclaimer">
+        ThomyBot es un asistente virtual. No reemplaza la atención de un profesional de la salud mental.
+      </p>
+    </div>
+
+  </main>
+</div><!-- /.chat-layout -->
 
 
-      </header>
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+  /* ── Variables de estado ── */
+  let recognition;
+  let isVoiceMode = false;
+  let isMuted = false;
+  let messageCount = 0;
 
-      <section class="chat__container">
-        <ul id="chat-box" class="chat__messages">
-          <li class="message bot">
-            <span><img src="{{ url_for('static', filename='img/logo.png') }}" alt="bot" /></span>
-            <p>¡Hola! Me llamo ThomyBot, soy tu asistente virtual. Por favor, ingresa tu nombre.</p>
-          </li>
-        </ul>
+  /* ── Web Speech API ── */
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.lang = 'es-ES';
+    recognition.continuous = false;
+    recognition.interimResults = false;
 
-        <form class="chat__form" onsubmit="event.preventDefault(); sendMessage();">
-          <input type="text" id="user-input" placeholder="Escribe tu mensaje..." />
-          <div class="button-row">
-            <button type="button" id="mic-button"><i class="ri-mic-line"></i></button>
-            <button type="submit"><i class="ri-arrow-up-line"></i></button>
-            <button type="button" id="mute-button"><i class="ri-volume-up-line"></i></button>
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      document.getElementById('user-input').value = transcript;
+      sendMessage();
+    };
+
+    recognition.onerror = () => {
+      isVoiceMode = false;
+      document.getElementById('mic-button').innerHTML = '<i class="ri-mic-line" aria-hidden="true"></i>';
+      document.getElementById('mic-button').style.color = '';
+    };
+  }
+
+  /* ── TTS ── */
+  function speak(text) {
+    if (isMuted) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'es-ES';
+    speechSynthesis.speak(utterance);
+  }
+
+  /* ── Micrófono ── */
+  document.getElementById('mic-button').addEventListener('click', function () {
+    if (!recognition) return;
+    if (!isVoiceMode) {
+      recognition.start();
+      isVoiceMode = true;
+      this.innerHTML = '<i class="ri-mic-fill" aria-hidden="true"></i>';
+      this.style.color = 'var(--color-sky)';
+    } else {
+      recognition.stop();
+      isVoiceMode = false;
+      this.innerHTML = '<i class="ri-mic-line" aria-hidden="true"></i>';
+      this.style.color = '';
+    }
+  });
+
+  /* ── Mute ── */
+  document.getElementById('mute-button').addEventListener('click', function () {
+    isMuted = !isMuted;
+    this.innerHTML = isMuted
+      ? '<i class="ri-volume-mute-line" aria-hidden="true"></i>'
+      : '<i class="ri-volume-up-line" aria-hidden="true"></i>';
+    this.style.color = isMuted ? 'var(--color-text-3)' : '';
+    this.setAttribute('aria-label', isMuted ? 'Activar voz' : 'Silenciar voz');
+  });
+
+  /* ── Quick messages (chips de bienvenida) ── */
+  function sendQuickMessage(text) {
+    document.getElementById('user-input').value = text;
+    sendMessage();
+  }
+
+  /* ── Formatear hora ── */
+  function getTime() {
+    return new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* ── Añadir mensaje al DOM ── */
+  function appendMessage(role, text) {
+    const welcome = document.getElementById('chat-welcome');
+    const chatBox  = document.getElementById('chat-box');
+
+    /* Primera vez: ocultar bienvenida y mostrar lista */
+    if (messageCount === 0) {
+      welcome.style.display = 'none';
+      chatBox.style.display  = 'flex';
+    }
+    messageCount++;
+
+    const li = document.createElement('li');
+    li.className = `message message--${role}`;
+
+    const avatarSrc = role === 'bot'
+      ? "{{ url_for('static', filename='img/logo.png') }}"
+      : '';
+
+    li.innerHTML = role === 'bot'
+      ? `
+          <div class="message__avatar">
+            <img src="${avatarSrc}" alt="ThomyBot" width="36" height="36">
           </div>
+          <div>
+            <div class="message__bubble">${escapeHtml(text)}</div>
+            <div class="message-time">${getTime()}</div>
+          </div>
+        `
+      : `
+          <div>
+            <div class="message__bubble">${escapeHtml(text)}</div>
+            <div class="message-time">${getTime()}</div>
+          </div>
+        `;
 
-        </form>
+    chatBox.appendChild(li);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
 
-        <div id="loading-spinner" class="loading-spinner" style="display: none"></div>
-        <span class="warning__msg">
-          ThomyBot está aquí para ayudarte, pero recuerda que solo soy un asistente virtual y nunca reemplazo a un
-          profesional de la salud mental.
-        </span>
-      </section>
-    </main>
-  </div>
+  /* ── Escape HTML básico ── */
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  <!-- Script del chatbot -->
-  <script>
-    let recognition;
-    let isVoiceMode = false;
-    let isMuted = false;
+  /* ── Enviar mensaje ── */
+  function sendMessage() {
+    const input = document.getElementById('user-input');
+    const text  = input.value.trim();
+    if (!text) return;
 
-    if ("webkitSpeechRecognition" in window) {
-      recognition = new webkitSpeechRecognition();
-      recognition.lang = "es-ES";
-      recognition.continuous = false;
-      recognition.interimResults = false;
+    appendMessage('user', text);
+    input.value = '';
 
-      recognition.onresult = function (event) {
-        const transcript = event.results[0][0].transcript;
-        document.getElementById("user-input").value = transcript;
-        sendMessage();
-      };
-    }
+    /* Mostrar indicador de escritura */
+    const typingEl = document.getElementById('typing-indicator');
+    typingEl.style.display = 'block';
 
-    function speak(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "es-ES";
-      speechSynthesis.speak(utterance);
-    }
-
-    document.getElementById("mic-button").addEventListener("click", function () {
-      if (recognition && !isVoiceMode) {
-        recognition.start();
-        isVoiceMode = true;
-        this.innerHTML = '<i class="ri-mic-fill"></i>';
-      } else if (isVoiceMode) {
-        recognition.stop();
-        isVoiceMode = false;
-        this.innerHTML = '<i class="ri-mic-line"></i>';
-      }
-    });
-
-    document.getElementById("mute-button").addEventListener("click", function () {
-      isMuted = !isMuted;
-      this.innerHTML = isMuted
-        ? '<i class="ri-volume-mute-line"></i>'
-        : '<i class="ri-volume-up-line"></i>';
-    });
-
-    function sendMessage() {
-      const userInput = document.getElementById("user-input").value;
-      if (!userInput.trim()) return;
-
-      const chatBox = document.getElementById("chat-box");
-      chatBox.innerHTML += `<li class="message user"><span>Tú</span><p>${userInput}</p></li>`;
-      document.getElementById("user-input").value = "";
-
-      document.getElementById("loading-spinner").style.display = "block";
-
-      fetch("/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userInput }),
+    fetch('/chat', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ message: text }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        typingEl.style.display = 'none';
+        const botText = data.response || 'Lo siento, no pude procesar tu mensaje.';
+        appendMessage('bot', botText);
+        if (isVoiceMode) speak(botText);
       })
-        .then((res) => res.json())
-        .then((data) => {
-          const botResponse = data.response;
-          chatBox.innerHTML += `
-            <li class="message bot">
-              <span><img src="../static/img/logo.png" alt=""></span>
-              <p>${botResponse}</p>
-            </li>`;
-          if (!isMuted && isVoiceMode) speak(botResponse);
-          chatBox.scrollTop = chatBox.scrollHeight;
-        })
-        .finally(() => {
-          document.getElementById("loading-spinner").style.display = "none";
-        });
-    }
-  </script>
-</body>
+      .catch(() => {
+        typingEl.style.display = 'none';
+        appendMessage('bot', 'Ocurrió un error al conectar. Por favor intenta de nuevo.');
+      });
+  }
 
+  /* ── Enter para enviar ── */
+  document.getElementById('user-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  /* ── Sidebar móvil ── */
+  const sidebarToggle  = document.getElementById('sidebar-toggle');
+  const sidebarEl      = document.getElementById('chat-sidebar');
+  const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+  function openSidebar() {
+    sidebarEl.classList.add('open');
+    sidebarOverlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    sidebarEl.classList.remove('open');
+    sidebarOverlay.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+
+  sidebarToggle.addEventListener('click', () => {
+    sidebarEl.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+
+  sidebarOverlay.addEventListener('click', closeSidebar);
+
+  /* Cerrar sidebar al navegar */
+  sidebarEl.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', closeSidebar);
+  });
+
+  /* ── Foco en el input al cargar ── */
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('user-input').focus();
+  });
+</script>
+
+</body>
 </html>

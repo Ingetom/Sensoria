@@ -1,5 +1,41 @@
+# Python virtual environments
 venv/
+.venv/
+env/
+ENV/
+
+# Python generated files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Local secrets and environment settings
 .env
+.env.*
+!.env.example
+.flaskenv
+
+# Test, coverage, and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs and local runtime data
+*.log
+logs/
+instance/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
 

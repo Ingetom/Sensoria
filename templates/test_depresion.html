@@ -1,290 +1,613 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="shortcut icon" href="../static/img/T-removebg-preview.png" type="image/x-icon">
-    <link rel="stylesheet" href="../static/css/test_depresion.css">
-    <title>Test - Depresión de Beck-II </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inventario de Depresión de Beck-II — Evalúa tu estado emocional con ThomyBot">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Test de Depresión BDI-II — ThomyBot</title>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+
+  <style>
+    body { background: var(--bg); }
+    .test-progress-bar { display: none; }
+    .test-progress-bar.visible { display: block; }
+  </style>
 </head>
 <body>
-    <header class="header">
-       <a href="{{ url_for('home') }}" class="icono-salida">Volver</a>
-        <h1>Inventario de Depresión de Beck-II (BDI-II).</h1>
-    </header>
 
-<div class="containers">
-    <section class="intro">
-        <p>Instrucciones: Este cuestionario consta de 21 grupos de afirmaciones. Por favor, lea con atención cada uno de ellos cuidadosamente. Luego elija uno de cada grupo, el que mejor describa el modo como se ha sentido las últimas dos semanas, incluyendo el día de hoy.
-            Marque el número correspondiente al enunciado elegido Si varios enunciados de un mismo grupo le parecen igualmente apropiados, marque el número más alto. </p>
-        <p>Todos los campos son obligatorios.</p>
-        <div class="progress-container">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
+<!-- ══════════════════════════════════════
+     CABECERA DEL TEST
+     ══════════════════════════════════════ -->
+<header class="test-page-header">
+  <div class="container">
+    <a href="{{ url_for('home') }}" class="test-back-btn">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Volver al inicio
+    </a>
 
-        <form id="depressionTest" action="" method="post" novalidate>
-           
+    <h1>Inventario de Depresión de Beck-II</h1>
+    <p>Beck Depression Inventory — BDI-II</p>
 
-            
-            <div class="question active">
-                <label for="q1">1. Tristeza</label><br/>
-                <div class="options">
-                    <input type="radio" name="q1" value="0" required> No me siento triste<br/>
-                    <input type="radio" name="q1" value="1"> Me siento triste gran parte del tiempo<br/>
-                    <input type="radio" name="q1" value="2"> Me siento triste todo el tiempo.<br/>
-                    <input type="radio" name="q1" value="3"> Me siento tan triste o soy tan infeliz que no puedo soportarlo.
-                </div>
-            </div>
-
-            <div class="question">
-                <label for="q2">2. Pesimismo  </label><br/>
-                <input type="radio" name="q2" value="0" required> No estoy desalentado respecto de mi futuro<br/>
-                <input type="radio" name="q2" value="1"> Me siento más desalentado respecto de mi futuro que lo que solía estarlo.<br/>
-                <input type="radio" name="q2" value="2"> No espero que las cosas funcionen para mi.<br/>
-                <input type="radio" name="q2" value="3"> Siento que no hay esperanza para mi futuro y que sólo puede empeorar. 
-            </div>
-
-            <div class="question">
-                <label for="q3">3. Fracaso  </label><br/>
-                <input type="radio" name="q3" value="0" required> No me siento como un fracasado.<br/>
-                <input type="radio" name="q3" value="1">  He fracasado más de lo que hubiera debido.<br/>
-                <input type="radio" name="q3" value="2">  Cuando miro hacia atrás, veo muchos fracasos.<br/>
-                <input type="radio" name="q3" value="3">  Siento que como persona soy un fracaso total.
-            </div>
-
-            <div class="question">
-                <label for="q4">4. Pérdida de Placer</label><br/>
-                <input type="radio" name="q4" value="0" required> Obtengo tanto placer como siempre por las cosas de las que disfruto.<br/>
-                <input type="radio" name="q4" value="1">  No disfruto tanto de las cosas como solía hacerlo.<br/>
-                <input type="radio" name="q4" value="2"> Obtengo muy poco placer de las cosas que solía disfrutar.<br/>
-                <input type="radio" name="q4" value="3"> No puedo obtener ningún placer de las cosas de las que solía disfrutar. 
-            </div>
-            <div class="question">
-                <label for="q5">5. Sentimientos de Culpa</label><br/>
-                <input type="radio" name="q5" value="0" required> No me siento particularmente culpable.<br/>
-                <input type="radio" name="q5" value="1"> Me siento culpable respecto de varias cosas que he hecho o que debería haber
-                hecho.<br/>
-                <input type="radio" name="q5" value="2"> Me siento bastante culpable la mayor parte del tiempo.<br/>
-                <input type="radio" name="q5" value="3"> Me siento culpable todo el tiempo. 
-            </div>
-            
-            <div class="question">
-                <label for="q6">6.  Sentimientos de Castigo</label><br/>
-                <input type="radio" name="q6" value="0" required> No siento que este siendo castigado<br/>
-                <input type="radio" name="q6" value="1"> Siento que tal vez pueda ser castigado.<br/>
-                <input type="radio" name="q6" value="2"> Espero ser castigado.<br/>
-                <input type="radio" name="q6" value="3"> Siento que estoy siendo castigado. 
-            </div>
-
-            <div class="question">
-                <label for="q7">7.Disconformidad con uno mismo.</label><br/>
-                <input type="radio" name="q7" value="0" required> Siento acerca de mi lo mismo que siempre.<br/>
-                <input type="radio" name="q7" value="1"> He perdido la confianza en mí mismo.<br/>
-                <input type="radio" name="q7" value="2"> Estoy decepcionado conmigo mismo.<br/>
-                <input type="radio" name="q7" value="3"> No me gusto a mí mismo. 
-            </div>
-
-            <div class="question">
-                <label for="q8">8. Autocrítica </label><br/>
-                <input type="radio" name="q8" value="0" required> No me critico ni me culpo más de lo habitual<br/>
-                <input type="radio" name="q8" value="1"> Estoy más crítico conmigo mismo de lo que solía estarlo<br/>
-                <input type="radio" name="q8" value="2"> Me critico a mí mismo por todos mis errores<br/>
-                <input type="radio" name="q8" value="3"> Me culpo a mí mismo por todo lo malo que sucede.
-            </div>
-            <div class="question">
-                <label for="q9">9. Pensamientos o Deseos Suicidas </label><br/>
-                <input type="radio" name="q9" value="0" required> No tengo ningún pensamiento de matarme.<br/>
-                <input type="radio" name="q9" value="1"> He tenido pensamientos de matarme, pero no lo haría<br/>
-                <input type="radio" name="q9" value="2"> Querría matarme<br/>
-                <input type="radio" name="q9" value="3"> Me mataría si tuviera la oportunidad de hacerlo. 
-            </div>
-
-            <div class="question">
-                <label for="q10">10. Llanto </label><br/>
-                <input type="radio" name="q10" value="0" required>No lloro más de lo que solía hacerlo.<br/>
-                <input type="radio" name="q10" value="1"> Lloro más de lo que solía hacerlo<br/>
-                <input type="radio" name="q10" value="2"> Lloro por cualquier pequeñez.<br/>
-                <input type="radio" name="q10" value="3"> Siento ganas de llorar pero no puedo.
-            </div>
-            <div class="question">
-                <label for="q11">11. Agitación</label><br/>
-                <input type="radio" name="q11" value="0" required>  No estoy más inquieto o tenso que lo habitual.<br/>
-                <input type="radio" name="q11" value="1"> Me siento más inquieto o tenso que lo habitual.<br/>
-                <input type="radio" name="q11" value="2"> Estoy tan inquieto o agitado que me es difícil quedarme quieto<br/>
-                <input type="radio" name="q11" value="3">Estoy tan inquieto o agitado que tengo que estar siempre en movimiento o
-                haciendo algo.
-            </div>
-            <div class="question">
-                <label for="q12">12. Pérdida de Interés</label><br/>
-                <input type="radio" name="q12" value="0" required> No he perdido el interés en otras actividades o personas.<br/>
-                <input type="radio" name="q12" value="1"> Estoy menos interesado que antes en otras personas o cosas.<br/>
-                <input type="radio" name="q12" value="2"> He perdido casi todo el interés en otras personas o cosas.<br/>
-                <input type="radio" name="q12" value="3"> Me es difícil interesarme por algo. 
-            </div>
-            <div class="question">
-                <label for="q13">13. . Indecisión</label><br/>
-                <input type="radio" name="q13" value="0" required> Tomo mis propias decisiones tan bien como siempre..<br/>
-                <input type="radio" name="q13" value="1"> Me resulta más difícil que de costumbre tomar decisiones<br/>
-                <input type="radio" name="q13" value="2"> Encuentro mucha más dificultad que antes para tomar decisiones.<br/>
-                <input type="radio" name="q13" value="3">Tengo problemas para tomar cualquier decisión. 
-            </div>
-            <div class="question">
-                <label for="q14">14. Desvalorización</label><br/>
-                <input type="radio" name="q14" value="0" required> No siento que yo no sea valioso<br/>
-                <input type="radio" name="q14" value="1"> No me considero a mi mismo tan valioso y útil como solía considerarme<br/>
-                <input type="radio" name="q14" value="2"> Me siento menos valioso cuando me comparo con otros.<br/>
-                <input type="radio" name="q14" value="3">Siento que no valgo nada.
-            </div>
-            <div class="question">
-                <label for="q15">15. Pérdida de Energía</label><br/>
-                <input type="radio" name="q15" value="0" required> Tengo tanta energía como siempre.<br/>
-                <input type="radio" name="q15" value="1">Tengo menos energía que la que solía tener.<br/>
-                <input type="radio" name="q15" value="2"> No tengo suficiente energía para hacer demasiado<br/>
-                <input type="radio" name="q15" value="3"> No tengo energía suficiente para hacer nada
-            </div>
-            <div class="question">
-                <label for="q16">16. Cambios en los Hábitos de Sueño</label><br/>
-                <input type="radio" name="q16" value="0" required> No he experimentado ningún cambio en mis hábitos de sueño.<br/>
-                <input type="radio" name="q16" value="1"> Duermo un poco más que lo habitual.<br/>
-                <input type="radio" name="q16" value="1"> Duermo un poco menos que lo habitual.<br/>
-                <input type="radio" name="q16" value="2"> Duermo mucho más que lo habitual.<br/>
-                <input type="radio" name="q16" value="2"> Duermo mucho menos que lo habitual<br/>
-                <input type="radio" name="q16" value="3"> Duermo la mayor parte del día.<br/>
-                <input type="radio" name="q16" value="3"> Me despierto 1-2 horas más temprano y no puedo volver a dormirme
-            </div>
-            <div class="question">
-                <label for="q17">17. Irritabilidad</label><br/>
-                <input type="radio" name="q17" value="0" required>No estoy tan irritable que lo habitual.<br/>
-                <input type="radio" name="q17" value="1"> Estoy más irritable que lo habitual.<br/>
-                <input type="radio" name="q17" value="2"> Estoy mucho más irritable que lo habitual.<br/>
-                <input type="radio" name="q17" value="3"> Estoy irritable todo el tiempo.
-            </div>
-            <div class="question">
-                <label for="q18">18. Cambios en el Apetito</label><br/>
-                <input type="radio" name="q18" value="0" required> No he experimentado ningún cambio en mi apetito.<br/>
-                <input type="radio" name="q18" value="1"> Mi apetito es un poco menor que lo habitual.<br/>
-                <input type="radio" name="q18" value="1"> Mi apetito es un poco mayor que lo habitual.<br/>
-                <input type="radio" name="q18" value="2"> Mi apetito es mucho menor que antes.<br/>
-                <input type="radio" name="q18" value="2"> Mi apetito es mucho mayor que lo habitual<br/>
-                <input type="radio" name="q18" value="3"> No tengo apetito en absoluto..<br/>
-                <input type="radio" name="q18" value="3"> Quiero comer todo el día. 
-            </div>
-            <div class="question">
-                <label for="q19">19. Dificultad de Concentración </label><br/>
-                <input type="radio" name="q19" value="0" required> Puedo concentrarme tan bien como siempre.<br/>
-                <input type="radio" name="q19" value="1"> No puedo concentrarme tan bien como habitualmente<br/>
-                <input type="radio" name="q19" value="2"> Me es difícil mantener la mente en algo por mucho tiempo.<br/>
-                <input type="radio" name="q19" value="3"> Encuentro que no puedo concentrarme en nada.
-            </div>
-            <div class="question">
-                <label for="q20">20. Cansancio o Fatiga </label><br/>
-                <input type="radio" name="q20" value="0" required> No estoy más cansado o fatigado que lo habitual.<br/>
-                <input type="radio" name="q20" value="1"> Me fatigo o me canso más fácilmente que lo habitual.<br/>
-                <input type="radio" name="q20" value="2"> Estoy demasiado fatigado o cansado para hacer muchas de las cosas que solía hacer.<br/>
-                <input type="radio" name="q20" value="3"> Estoy demasiado fatigado o cansado para hacer la mayoría de las cosas que solía hacer
-            </div>
-            <div class="question">
-                <label for="q21">21. Pérdida de Interés en el Sexo</label><br/>
-                <input type="radio" name="q21" value="0" required> No he notado ningún cambio reciente en mi interés por el sexo.<br/>
-                <input type="radio" name="q21" value="1"> Estoy menos interesado en el sexo de lo que solía estarlo.<br/>
-                <input type="radio" name="q21" value="2"> Estoy mucho menos interesado en el sexo.<br/>
-                <input type="radio" name="q21" value="3"> He perdido completamente el interés en el sexo. 
-            </div>
-            
-            
-
-            <div id="buttonContainer">
-                <button id="nextBtn" type="button">Siguiente</button>
-                <button id="prevBtn" type="button" style="display:none;">Anterior</button>
-                <button id="submitBtn" type="submit" class="btn btn-morado" style="display:none;">Enviar</button>
-            </div>
-            
-        </form>
-        
-    </section>
-
-</div>
-    
-    <!-- Modal de resultado Beck -->
-<!-- Modal de resultado Beck -->
-<div class="modal fade" id="resultadoModal" tabindex="-1" aria-labelledby="resultadoLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content text-center p-4">
-      <div class="modal-header border-0">
-        <h5 class="modal-title w-100" id="resultadoLabel">Resultado del Test de Depresión de Beck</h5>
-      </div>
-      <div class="modal-body">
-        <i id="iconoResultado" class="bi fs-1"></i>
-        <p id="nivelDepresion" class="mt-3 fw-bold"></p>
-        <p id="interpretacion"></p>
-        <p id="alertaRiesgo" class="fw-semibold mt-2"></p>
-      </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="volverInicio">Volver al inicio</button>
-      </div>
+    <div class="test-page-header__chips">
+      <span class="test-chip">
+        <i class="bi bi-question-circle" aria-hidden="true"></i>
+        21 preguntas
+      </span>
+      <span class="test-chip">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        ~10 minutos
+      </span>
+      <span class="test-chip">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        100% confidencial
+      </span>
     </div>
+  </div>
+</header>
+
+<!-- Barra de progreso sticky -->
+<div class="test-progress-bar" id="progress-bar" role="progressbar"
+     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  <div class="test-progress-bar__inner">
+    <span class="test-progress-bar__label">Progreso</span>
+    <div class="test-progress-bar__track">
+      <div class="test-progress-bar__fill" id="progress-fill"></div>
+    </div>
+    <span class="test-progress-bar__pct" id="progress-pct">0%</span>
   </div>
 </div>
 
-   
-        
-    
- <!-- Footer -->
-     <footer  >
-    <div class="container">
-      <div class="row mb-4">
-        <div class="col-md-3"><h5>ThomyBot</h5><p>Asistente virtual con IA 24/7.</p></div>
-        <div class="col-md-3">
-          <h6>ThomyBot</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('home') }}#inicio" class="text-white text-decoration-none">Inicio</a></li>
-            <li><a href="{{ url_for('home') }}#Servicios" class="text-white text-decoration-none">Servicios</a></li>
-            <li><a href="{{ url_for('home') }}#test" class="text-white text-decoration-none">Test Emocionales</a></li>
-            <li><a href="{{ url_for('home') }}#testimonios" class="text-white text-decoration-none">Testimonios</a></li>
-           
-          </ul>
-        </div>
-       
-        <div class="col-md-3">
-          <h6>Legal</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('terminos') }}">Términos</a></li>
-            <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
-          </ul>
-        </div>
-         <div class="col-md-3">
-            <h6>Contacto</h6>
-            <ul class="list-unstyled">
-              <li class="mb-2">
-                <i class="bi bi-envelope-fill me-2"></i>
-                <a href="mailto:thomybot@gmail.com" class="text-white text-decoration-none">ptpachecop@unadvirtual.edu.co</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-telephone-fill me-2"></i>
-                <a href="tel:+573001112233" class="text-white text-decoration-none">+57 314 876 2031</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-geo-alt-fill me-2"></i>
-                <span>Colombia</span>
-              </li>
-            </ul>
-          </div>
+<!-- ══════════════════════════════════════
+     CUERPO DEL TEST
+     ══════════════════════════════════════ -->
+<main class="test-body">
+  <form id="depressionTest" novalidate>
 
+    <!-- Instrucciones -->
+    <div class="participant-card" style="margin-bottom:var(--sp-8);">
+      <div class="participant-card__title">
+        <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+        Instrucciones
       </div>
-      <div class="text-center small mt-4">© 2025 ThomyBot. Todos los derechos reservados.</div>
+      <p style="font-size:0.9rem; color:var(--text-2); line-height:1.8; margin:0;">
+        Este cuestionario consta de 21 grupos de afirmaciones. Por favor, lea con atención
+        cada grupo y elija el enunciado que mejor describa cómo se ha sentido durante las
+        <strong>últimas dos semanas, incluyendo el día de hoy</strong>.
+        Si varios enunciados de un mismo grupo le parecen igualmente apropiados,
+        seleccione el de número más alto. Todos los campos son obligatorios.
+      </p>
     </div>
-  </footer>
-  <!-- Bootstrap JS (para modales) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="../static/js/test_depresion.js"></script> 
+    <!-- Sección de preguntas -->
+    <div class="questions-section">
+      <div class="questions-section__header">
+        <i class="bi bi-clipboard-heart-fill" aria-hidden="true"></i>
+        <h3>Evaluación — Últimas 2 semanas</h3>
+      </div>
+      <div class="questions-list" id="questions-container">
+        <!-- Generadas por JS -->
+      </div>
+    </div>
+
+    <!-- Botón enviar -->
+    <div class="test-submit-wrap">
+      <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+        <i class="bi bi-send-fill" aria-hidden="true"></i>
+        Ver mi resultado
+      </button>
+    </div>
+
+  </form>
+</main>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>ThomyBot</h3>
+        <p>Asistente virtual de apoyo emocional disponible 24/7.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}#inicio">Inicio</a></li>
+          <li><a href="{{ url_for('home') }}#tests">Tests</a></li>
+          <li><a href="{{ url_for('chat_page') }}">Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="{{ url_for('terminos') }}">Términos de uso</a></li>
+          <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>
+            <a href="mailto:ptpachecop@unadvirtual.edu.co">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              ptpachecop@unadvirtual.edu.co
+            </a>
+          </li>
+          <li>
+            <a href="tel:+573148762031">
+              <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+              +57 314 876 2031
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ThomyBot. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     MODAL DE RESULTADO
+     ══════════════════════════════════════ -->
+<div class="result-modal-overlay" id="resultModal" role="dialog"
+     aria-modal="true" aria-labelledby="modal-title">
+  <div class="result-modal">
+
+    <button class="result-modal__close" id="modalClose" aria-label="Cerrar resultado">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+
+    <!-- Icono dinámico -->
+    <div class="result-modal__icon" id="modalIcon" aria-hidden="true">
+      <i class="bi bi-clipboard-check-fill"></i>
+    </div>
+
+    <h2 id="modal-title">Resultado del BDI-II</h2>
+
+    <!-- Puntaje -->
+    <div class="result-modal__score" id="modalScore">—</div>
+    <div class="result-modal__score-label">puntos de 63 posibles</div>
+
+    <!-- Nivel -->
+    <div id="modalNivel"
+         style="display:inline-block; font-size:0.9rem; font-weight:600; padding:var(--sp-1) var(--sp-5); border-radius:var(--r-md); margin:var(--sp-2) auto var(--sp-5); background:var(--surface-2); color:var(--navy);">
+    </div>
+
+    <!-- Interpretación -->
+    <div style="background:var(--bg); border-radius:var(--r-lg); padding:var(--sp-5); margin-bottom:var(--sp-5); text-align:left; border:1px solid var(--border);">
+      <p style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); margin-bottom:var(--sp-3);">Interpretación</p>
+      <p id="modalInterpretacion" style="font-size:0.875rem; color:var(--text-2); line-height:1.75; margin:0;"></p>
+    </div>
+
+    <!-- Alerta suicida -->
+    <div id="modalAlerta"
+         style="display:none; background:#FDEDEC; border:1px solid #F1948A; border-radius:var(--r-md); padding:var(--sp-4); margin-bottom:var(--sp-5); font-size:0.88rem; color:#922B21; line-height:1.6; gap:var(--sp-2); align-items:flex-start;">
+      <i class="bi bi-exclamation-triangle-fill" style="flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+      <span id="modalAlertaText"></span>
+    </div>
+
+    <div class="result-modal__actions">
+      <a href="{{ url_for('chat_page') }}" class="btn btn-primary">
+        <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+        Hablar con ThomyBot
+      </a>
+      <button type="button" class="btn btn-ghost" id="modalReset">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        Repetir test
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+     ══════════════════════════════════════ -->
+<script>
+  /* ════════════════════════════════════════
+     DATOS DE LAS PREGUNTAS BDI-II
+     Cada pregunta tiene: número, título y array de 4 opciones (val 0-3)
+     ════════════════════════════════════════ */
+  const preguntas = [
+    {
+      num: 1, titulo: "Tristeza",
+      opciones: [
+        "No me siento triste.",
+        "Me siento triste gran parte del tiempo.",
+        "Me siento triste todo el tiempo.",
+        "Me siento tan triste o soy tan infeliz que no puedo soportarlo."
+      ]
+    },
+    {
+      num: 2, titulo: "Pesimismo",
+      opciones: [
+        "No estoy desalentado respecto de mi futuro.",
+        "Me siento más desalentado respecto de mi futuro que lo que solía estarlo.",
+        "No espero que las cosas funcionen para mí.",
+        "Siento que no hay esperanza para mi futuro y que solo puede empeorar."
+      ]
+    },
+    {
+      num: 3, titulo: "Fracaso",
+      opciones: [
+        "No me siento como un fracasado.",
+        "He fracasado más de lo que hubiera debido.",
+        "Cuando miro hacia atrás, veo muchos fracasos.",
+        "Siento que como persona soy un fracaso total."
+      ]
+    },
+    {
+      num: 4, titulo: "Pérdida de placer",
+      opciones: [
+        "Obtengo tanto placer como siempre por las cosas de las que disfruto.",
+        "No disfruto tanto de las cosas como solía hacerlo.",
+        "Obtengo muy poco placer de las cosas que solía disfrutar.",
+        "No puedo obtener ningún placer de las cosas de las que solía disfrutar."
+      ]
+    },
+    {
+      num: 5, titulo: "Sentimientos de culpa",
+      opciones: [
+        "No me siento particularmente culpable.",
+        "Me siento culpable respecto de varias cosas que he hecho o que debería haber hecho.",
+        "Me siento bastante culpable la mayor parte del tiempo.",
+        "Me siento culpable todo el tiempo."
+      ]
+    },
+    {
+      num: 6, titulo: "Sentimientos de castigo",
+      opciones: [
+        "No siento que esté siendo castigado.",
+        "Siento que tal vez pueda ser castigado.",
+        "Espero ser castigado.",
+        "Siento que estoy siendo castigado."
+      ]
+    },
+    {
+      num: 7, titulo: "Disconformidad con uno mismo",
+      opciones: [
+        "Siento acerca de mí lo mismo que siempre.",
+        "He perdido la confianza en mí mismo.",
+        "Estoy decepcionado conmigo mismo.",
+        "No me gusto a mí mismo."
+      ]
+    },
+    {
+      num: 8, titulo: "Autocrítica",
+      opciones: [
+        "No me critico ni me culpo más de lo habitual.",
+        "Estoy más crítico conmigo mismo de lo que solía estarlo.",
+        "Me critico a mí mismo por todos mis errores.",
+        "Me culpo a mí mismo por todo lo malo que sucede."
+      ]
+    },
+    {
+      num: 9, titulo: "Pensamientos o deseos suicidas",
+      opciones: [
+        "No tengo ningún pensamiento de matarme.",
+        "He tenido pensamientos de matarme, pero no lo haría.",
+        "Querría matarme.",
+        "Me mataría si tuviera la oportunidad de hacerlo."
+      ]
+    },
+    {
+      num: 10, titulo: "Llanto",
+      opciones: [
+        "No lloro más de lo que solía hacerlo.",
+        "Lloro más de lo que solía hacerlo.",
+        "Lloro por cualquier pequeñez.",
+        "Siento ganas de llorar pero no puedo."
+      ]
+    },
+    {
+      num: 11, titulo: "Agitación",
+      opciones: [
+        "No estoy más inquieto o tenso que lo habitual.",
+        "Me siento más inquieto o tenso que lo habitual.",
+        "Estoy tan inquieto o agitado que me es difícil quedarme quieto.",
+        "Estoy tan inquieto o agitado que tengo que estar siempre en movimiento o haciendo algo."
+      ]
+    },
+    {
+      num: 12, titulo: "Pérdida de interés",
+      opciones: [
+        "No he perdido el interés en otras actividades o personas.",
+        "Estoy menos interesado que antes en otras personas o cosas.",
+        "He perdido casi todo el interés en otras personas o cosas.",
+        "Me es difícil interesarme por algo."
+      ]
+    },
+    {
+      num: 13, titulo: "Indecisión",
+      opciones: [
+        "Tomo mis propias decisiones tan bien como siempre.",
+        "Me resulta más difícil que de costumbre tomar decisiones.",
+        "Encuentro mucha más dificultad que antes para tomar decisiones.",
+        "Tengo problemas para tomar cualquier decisión."
+      ]
+    },
+    {
+      num: 14, titulo: "Desvalorización",
+      opciones: [
+        "No siento que yo no sea valioso.",
+        "No me considero a mí mismo tan valioso y útil como solía considerarme.",
+        "Me siento menos valioso cuando me comparo con otros.",
+        "Siento que no valgo nada."
+      ]
+    },
+    {
+      num: 15, titulo: "Pérdida de energía",
+      opciones: [
+        "Tengo tanta energía como siempre.",
+        "Tengo menos energía que la que solía tener.",
+        "No tengo suficiente energía para hacer demasiado.",
+        "No tengo energía suficiente para hacer nada."
+      ]
+    },
+    {
+      num: 16, titulo: "Cambios en los hábitos de sueño",
+      opciones: [
+        "No he experimentado ningún cambio en mis hábitos de sueño.",
+        "Duermo algo más / menos que lo habitual.",
+        "Duermo mucho más / menos que lo habitual.",
+        "Duermo la mayor parte del día o me despierto 1-2 h antes y no puedo volver a dormirme."
+      ]
+    },
+    {
+      num: 17, titulo: "Irritabilidad",
+      opciones: [
+        "No estoy más irritable que lo habitual.",
+        "Estoy más irritable que lo habitual.",
+        "Estoy mucho más irritable que lo habitual.",
+        "Estoy irritable todo el tiempo."
+      ]
+    },
+    {
+      num: 18, titulo: "Cambios en el apetito",
+      opciones: [
+        "No he experimentado ningún cambio en mi apetito.",
+        "Mi apetito es un poco menor / mayor que lo habitual.",
+        "Mi apetito es mucho menor / mayor que antes.",
+        "No tengo apetito en absoluto o quiero comer todo el día."
+      ]
+    },
+    {
+      num: 19, titulo: "Dificultad de concentración",
+      opciones: [
+        "Puedo concentrarme tan bien como siempre.",
+        "No puedo concentrarme tan bien como habitualmente.",
+        "Me es difícil mantener la mente en algo por mucho tiempo.",
+        "Encuentro que no puedo concentrarme en nada."
+      ]
+    },
+    {
+      num: 20, titulo: "Cansancio o fatiga",
+      opciones: [
+        "No estoy más cansado o fatigado que lo habitual.",
+        "Me fatigo o me canso más fácilmente que lo habitual.",
+        "Estoy demasiado fatigado o cansado para hacer muchas de las cosas que solía hacer.",
+        "Estoy demasiado fatigado o cansado para hacer la mayoría de las cosas que solía hacer."
+      ]
+    },
+    {
+      num: 21, titulo: "Pérdida de interés en el sexo",
+      opciones: [
+        "No he notado ningún cambio reciente en mi interés por el sexo.",
+        "Estoy menos interesado en el sexo de lo que solía estarlo.",
+        "Estoy mucho menos interesado en el sexo.",
+        "He perdido completamente el interés en el sexo."
+      ]
+    },
+  ];
+
+  /* ════════════════════════════════════════
+     RENDER DE PREGUNTAS
+     ════════════════════════════════════════ */
+  const container = document.getElementById('questions-container');
+
+  preguntas.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'question-item';
+    item.id = `item-q${p.num}`;
+    item.style.gridTemplateColumns = '28px 1fr';
+    item.style.gap = 'var(--sp-4)';
+
+    const optsHtml = p.opciones.map((txt, i) => `
+      <label class="q-option-label" style="width:100%; margin-bottom:var(--sp-1);">
+        <input type="radio" name="q${p.num}" value="${i}" onchange="onAnswered(${p.num})">
+        <span class="q-option-pill"
+              style="min-width:unset; width:100%; text-align:left; padding:var(--sp-2) var(--sp-4); border-radius:var(--r-md); font-size:0.875rem;">
+          <span style="display:inline-block; width:18px; height:18px; line-height:18px; text-align:center; border-radius:50%; background:var(--surface-2); font-weight:600; font-size:0.7rem; margin-right:var(--sp-2); flex-shrink:0;">${i}</span>${txt}
+        </span>
+      </label>
+    `).join('');
+
+    item.innerHTML = `
+      <div class="question-num" id="num-q${p.num}">${p.num}</div>
+      <div>
+        <div class="question-text" style="margin-bottom:var(--sp-3); font-weight:600; color:var(--navy);">
+          ${p.titulo}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:2px;">${optsHtml}</div>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+
+  /* ════════════════════════════════════════
+     BARRA DE PROGRESO
+     ════════════════════════════════════════ */
+  const TOTAL = 21;
+  const answered = new Set();
+
+  function onAnswered(num) {
+    answered.add(num);
+    document.getElementById(`item-q${num}`).classList.add('answered');
+    const numEl = document.getElementById(`num-q${num}`);
+    numEl.style.background  = 'var(--blue)';
+    numEl.style.borderColor = 'var(--blue)';
+    numEl.style.color       = 'white';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((answered.size / TOTAL) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent  = pct + '%';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+  }
+
+  const progressBar = document.getElementById('progress-bar');
+  const headerEl    = document.querySelector('.test-page-header');
+  window.addEventListener('scroll', () => {
+    progressBar.classList.toggle('visible', headerEl.getBoundingClientRect().bottom < 0);
+  }, { passive: true });
+
+  /* ════════════════════════════════════════
+     ENVÍO
+     ════════════════════════════════════════ */
+  document.getElementById('depressionTest').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let total = 0;
+    let primerFaltante = null;
+
+    for (let i = 1; i <= 21; i++) {
+      const sel = document.querySelector(`input[name="q${i}"]:checked`);
+      if (sel) {
+        total += parseInt(sel.value, 10);
+      } else {
+        if (!primerFaltante) primerFaltante = i;
+      }
+    }
+
+    if (primerFaltante) {
+      showValidationError(`Por favor responde todas las preguntas. Falta la pregunta ${primerFaltante}.`);
+      document.getElementById(`item-q${primerFaltante}`)
+        .scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Interpretación BDI-II
+    let nivel, interpretacion, iconClass, iconType;
+
+    if (total <= 13) {
+      nivel          = "Depresión mínima o ausente";
+      interpretacion = "Tu puntuación indica una ausencia o nivel mínimo de síntomas depresivos. Continúa cuidando tu bienestar emocional con hábitos saludables.";
+      iconClass      = "result-modal__icon--ok";
+      iconType       = "bi-emoji-smile-fill";
+    } else if (total <= 19) {
+      nivel          = "Depresión leve";
+      interpretacion = "Tu puntuación sugiere síntomas leves de depresión. Puede ser útil monitorear tu estado de ánimo y considerar hablar con alguien de confianza o un profesional.";
+      iconClass      = "result-modal__icon--warn";
+      iconType       = "bi-emoji-neutral-fill";
+    } else if (total <= 28) {
+      nivel          = "Depresión moderada";
+      interpretacion = "Tu puntuación indica síntomas moderados de depresión. Se recomienda consultar con un profesional de salud mental para recibir orientación adecuada.";
+      iconClass      = "result-modal__icon--warn";
+      iconType       = "bi-emoji-frown";
+    } else {
+      nivel          = "Depresión severa";
+      interpretacion = "Tu puntuación indica síntomas severos de depresión. Es importante que busques apoyo profesional lo antes posible. No estás solo/a.";
+      iconClass      = "result-modal__icon--alert";
+      iconType       = "bi-exclamation-triangle-fill";
+    }
+
+    // Riesgo suicida (ítem 9)
+    const q9Val = parseInt(document.querySelector('input[name="q9"]:checked').value, 10);
+
+    // Poblar modal
+    const iconEl = document.getElementById('modalIcon');
+    iconEl.className = `result-modal__icon ${iconClass}`;
+    iconEl.innerHTML = `<i class="bi ${iconType}" aria-hidden="true"></i>`;
+
+    document.getElementById('modalScore').textContent          = total;
+    document.getElementById('modalNivel').textContent          = nivel;
+    document.getElementById('modalInterpretacion').textContent = interpretacion;
+
+    // Colores del badge nivel
+    const nivelEl = document.getElementById('modalNivel');
+    const colores  = {
+      "Depresión mínima o ausente": { bg: '#E9F7EF', color: '#1E8449' },
+      "Depresión leve":              { bg: '#FEF9E7', color: '#D4AC0D' },
+      "Depresión moderada":          { bg: '#FEF5EC', color: '#CA6F1E' },
+      "Depresión severa":            { bg: '#FDEDEC', color: '#C0392B' },
+    };
+    const c = colores[nivel] || { bg: 'var(--surface-2)', color: 'var(--navy)' };
+    nivelEl.style.background = c.bg;
+    nivelEl.style.color      = c.color;
+
+    // Alerta suicida
+    const alertEl = document.getElementById('modalAlerta');
+    if (q9Val >= 2) {
+      document.getElementById('modalAlertaText').textContent =
+        'Se han detectado respuestas que indican posibles pensamientos suicidas. Te pedimos que busques ayuda profesional de inmediato o contactes una línea de crisis en tu país.';
+      alertEl.style.display = 'flex';
+    } else {
+      alertEl.style.display = 'none';
+    }
+
+    // Abrir modal
+    document.getElementById('resultModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  /* ── Cerrar modal ── */
+  function closeModal() {
+    document.getElementById('resultModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+
+  document.getElementById('resultModal').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.getElementById('modalReset').addEventListener('click', function () {
+    closeModal();
+    document.getElementById('depressionTest').reset();
+    answered.clear();
+    document.querySelectorAll('.question-item').forEach(el => el.classList.remove('answered'));
+    document.querySelectorAll('.question-num').forEach(el => {
+      el.style.background  = '';
+      el.style.borderColor = '';
+      el.style.color       = '';
+    });
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── Validación inline ── */
+  function showValidationError(msg) {
+    let el = document.getElementById('validation-msg');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'validation-msg';
+      el.style.cssText = 'background:#FDEDEC; border:1px solid #F1948A; border-radius:var(--r-md); padding:var(--sp-3) var(--sp-4); font-size:0.88rem; color:#922B21; margin-bottom:var(--sp-5); display:flex; align-items:center; gap:var(--sp-2);';
+      document.querySelector('.test-body').prepend(el);
+    }
+    el.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${msg}`;
+    el.style.display = 'flex';
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
 </body>
 </html>

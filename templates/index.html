@@ -1,399 +1,689 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ThomyBot</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="../static/css/style.css">
-  <link rel="shortcut icon" href="../static/img/T-Letra-removebg-preview.png" type="image/x-icon">
-</head>
+  <meta name="description" content="ThomyBot — Asistente virtual de apoyo emocional. Evalúa tu estado de ánimo con tests validados y conversa en un espacio seguro y confidencial.">
+  <meta name="theme-color" content="#1B4F72">
+  <title>ThomyBot — Asistente de Apoyo Emocional</title>
 
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Favicon -->
+  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
+</head>
 <body>
 
-  <div class="fondo">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark  py-3 shadow-sm">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="#">
-          <img src="/static/img/T-Letra-removebg-preview.png" alt="Logo" class="nav-logo me-2">
-          <span>ThomyBot</span>
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="container">
+    <div class="navbar__inner">
+
+      <!-- Brand -->
+      <a href="#inicio" class="navbar__brand" aria-label="ThomyBot — Inicio">
+        <span class="navbar__brand-icon" aria-hidden="true">T</span>
+        ThomyBot
+      </a>
+
+      <!-- Menú desktop -->
+      <ul class="navbar__menu" id="nav-menu" role="menubar">
+        <li role="none"><a href="#inicio"      role="menuitem">Inicio</a></li>
+        <li role="none"><a href="#servicios"   role="menuitem">Servicios</a></li>
+        <li role="none"><a href="#tests"       role="menuitem">Tests</a></li>
+        <li role="none"><a href="#conocenos"   role="menuitem">Conócenos</a></li>
+        <li role="none"><a href="#testimonios" role="menuitem">Testimonios</a></li>
+      </ul>
+
+      <!-- Acciones desktop -->
+      <div class="navbar__actions">
+        <a href="{{ url_for('chat_page') }}" class="btn btn-primary">
+          <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+          Iniciar Chat
         </a>
-        <button class="navbar-toggler  border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link fw-semibold mx-2" href="#inicio">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link fw-semibold mx-2" href="#Servicios">Servicios</a></li>
-            <li class="nav-item"><a class="nav-link fw-semibold mx-2" href="#test">Test</a></li>
-            <li class="nav-item"><a class="nav-link fw-semibold mx-2" href="#articulos">Articulos</a></li>
-            <li class="nav-item"><a class="nav-link fw-semibold mx-2" href="#testimonios">Testimonios</a>
-            </li>
-            <li class="nav-item d-none d-lg-block"></li>
-          </ul>
-          <a href="{{ url_for('chat_page') }}"
-            class="btn fw-semibold ms-3 px-4 py-2  shadow-sm btn-primary-custom">Iniciar Chat</a>
-
-
-
-        </div>
-        <button id="hide-nav-btn" class="hide-nav-btn" title="Ocultar menú"><i class="bi bi-chevron-up"></i></button>
-      </div>
-    </nav>
-    <button id="restore-nav-btn" class="restore-nav-btn" title="Mostrar menú">
-      <img src="/static/img/T-Letra-removebg-preview.png" alt="Restore Nav">
-    </button>
-
-    <!-- Hero -->
-    <section class="hero" id="inicio">
-
-      <!-- Mascota centrada como elemento visual principal -->
-      <div class="hero-mascot-bg">
-        <img src="/static/img/mascota.png" alt="ThomyBot Mascota">
       </div>
 
-      <!-- Texto superpuesto izquierda -->
-      <div class="hero-overlay-content">
-        <div class="container">
-          <!-- Texto izquierda -->
-          <div class="hero-left">
-            <h1>Bienvenido a un espacio <span class="highlight">seguro</span> y sin juicios</h1>
-            <p class="hero-sub">Más que un Asistente Virtual, Soy un espacio seguro para<br>hablar, reflexionar y
-              sentirte
-              acompañado.
-            </p>
-          </div>
+      <!-- Toggler móvil -->
+      <button class="navbar__toggler" id="nav-toggler"
+              aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
 
-          <!-- Tarjetas interactivas derecha -->
-          <div class="hero-cards d-none d-lg-block">
-            <img src="/static/img/tarjeta-1.png" alt="Tarjeta 1" class="hero-card card-1">
-            <img src="/static/img/tarjeta-2.png" alt="Tarjeta 2" class="hero-card card-2">
-          </div>
-        </div>
-      </div>
-
-      <!-- Botón centrado al fondo, debajo de la mascota -->
-      <div class="hero-cta">
-        <a href="{{ url_for('chat_page') }}" class="btn btn-hero fw-semibold">Comenzar <span
-            class="btn-hero__arrow">→</span></a>
-      </div>
-
-    </section>
+    </div>
   </div>
+</nav>
 
-  <!-- Tecnología -->
-  <section class="section text-center py-5 bg-theme-light" id="Servicios">
-    <div class="container">
-      <h2 class="section-title mb-4" style="color: var(--primary-color);">Bienvenido a un espacio seguro y sin juicios
-      </h2>
-      <p class="text-muted mb-5" style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
-        Combinamos tecnología y empatía para ofrecerte un espacio seguro donde puedas expresarte libremente y cuidar tu
-        salud emocional.
-      </p>
 
-      <div class="tech-content">
-        <!-- Columna izquierda -->
-        <div class="tech-column left">
-          <div class="feature-box"><i class="bi bi-chat-heart"></i> Conversaciones naturales y empáticas.</div>
-          <div class="feature-box"><i class="bi bi-clipboard-pulse"></i> Evaluación con Inventario de Beck.</div>
-          <div class="feature-box"><i class="bi bi-activity"></i> Test STAI para medir ansiedad.</div>
-          <div class="feature-box"><i class="bi bi-robot"></i> Aprendizaje continuo y humano.</div>
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="inicio" aria-labelledby="hero-heading">
+
+  <!-- Decoraciones de fondo -->
+  <div class="hero__deco hero__deco--1" aria-hidden="true"></div>
+  <div class="hero__deco hero__deco--2" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero__content">
+
+      <!-- Texto -->
+      <div class="hero__text">
+        <div class="hero__badge" aria-label="Disponible 24/7">
+          <i class="bi bi-shield-check-fill" aria-hidden="true"></i>
+          Espacio seguro y confidencial
         </div>
 
-        <!-- Imagen central -->
-        <div class="tech-image">
+        <h1 class="hero__title" id="hero-heading">
+          Tu bienestar<br>
+          <em>emocional</em><br>
+          importa
+        </h1>
 
-          <img src="../static/img/personaje-pose-2.png" alt="Chatbot IA" class="robot-img">
-        </div>
-
-        <!-- Columna derecha -->
-        <div class="tech-column right">
-          <div class="feature-box"><i class="bi bi-lightbulb"></i> Sugerencias emocionales personalizadas.</div>
-          <div class="feature-box"><i class="bi bi-telephone-inbound"></i> Conexión con líneas de ayuda.</div>
-          <div class="feature-box"><i class="bi bi-phone"></i> Accesible desde cualquier dispositivo.</div>
-          <div class="feature-box"><i class="bi bi-clock-history"></i> Disponible 24/7 para escucharte.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- Realiza tu test -->
-  <section class="section py-5 bg-theme-light" id="test">
-    <div class="container text-center">
-      <h2 class="section-title mb-4 fw-bold">Realiza tu Test Emocional</h2>
-      <p class="text-muted mb-5">
-        Evalúa tu estado emocional de forma rápida y segura. Nuestros test están basados en instrumentos psicológicos
-        reconocidos.
-      </p>
-
-      <div class="row g-4 justify-content-center">
-
-        <!-- Test de Beck -->
-        <div class="col-md-5">
-          <div class="card-container">
-            <div class="card test-card">
-              <div class="front-content">
-                <div class="icon-circle mb-3">
-                  <div class="symbol-beck"></div>
-                </div>
-                <h5 class="card-title fw-semibold">Inventario de Beck</h5>
-              </div>
-              <div class="content">
-                <p class="heading">Inventario de Beck</p>
-                <p>
-                  Evalúa los niveles de depresión y proporciona una visión clara sobre tu estado de ánimo.
-                </p>
-                <a href="{{ url_for('test_depresion') }}" class="btn btn-test mt-2">Realizar Test</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Test STAI -->
-        <div class="col-md-5">
-          <div class="card-container">
-            <div class="card test-card">
-              <div class="front-content">
-                <div class="icon-circle mb-3">
-                  <div class="symbol-stai"><span></span><span></span><span></span></div>
-                </div>
-                <h5 class="card-title fw-semibold">Test de STAI</h5>
-              </div>
-              <div class="content">
-                <p class="heading">Test de STAI</p>
-                <p>
-                  Determina tus niveles de ansiedad, diferenciando entre estado y rasgo, para comprender mejor tus
-                  emociones.
-                </p>
-                <a href="{{ url_for('test_ansiedad') }}" class="btn btn-test mt-2">Realizar Test</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- Sección Nuestro aticulos -->
-  <section class="section py-5" id="chatbot-info" ">
-  <div class=" container">
-    <h2 class="section-title mb-4 fw-bold">Conoce a ThomyBot</h2>
-    <div class="row align-items-center g-3 justify-content-center">
-
-      <!-- Celular con chat -->
-      <div class="col-lg-6 text-center">
-        <div class="phone-frame mx-auto">
-          <img src="../static/img/cel-chatbot.png" alt="Chat ThomyBot" class="img-fluid rounded shadow-sm">
-        </div>
-      </div>
-
-      <!-- Información del chatbot -->
-      <div class="col-lg-6">
-
-        <p class="text-muted mb-4">
-          ThomyBot es tu asistente emocional con inteligencia artificial, diseñado para ofrecer conversaciones
-          empáticas,
-          evaluaciones automáticas de estado emocional y apoyo inmediato cuando más lo necesitas.
+        <p class="hero__desc">
+          ThomyBot combina inteligencia artificial con instrumentos psicológicos validados
+          para acompañarte, escucharte y ayudarte a comprender tu estado emocional.
         </p>
 
-        <ul class="list-unstyled features-list">
-          <li><i class="bi bi-chat-dots-fill  me-2"></i> Conversaciones naturales y empáticas.</li>
-          <li><i class="bi bi-activity  me-2"></i> Evaluaciones de estado emocional (Inventario de Beck y Test STAI).
+        <div class="hero__actions">
+          <a href="{{ url_for('chat_page') }}" class="btn btn-peach btn-lg">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+            Hablar con ThomyBot
+          </a>
+          <a href="#tests" class="btn btn-outline btn-lg">
+            Ver los tests
+          </a>
+        </div>
+
+        <div class="hero__stats" aria-label="Cifras clave">
+          <div>
+            <div class="hero__stat-num">24/7</div>
+            <div class="hero__stat-label">Siempre disponible</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">2</div>
+            <div class="hero__stat-label">Tests validados</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">100%</div>
+            <div class="hero__stat-label">Confidencial</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__card-wrap">
+          <div class="hero__img-frame">
+            <!-- Imagen de Unsplash: persona en actitud de calma -->
+            <img
+              src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=80&auto=format&fit=crop"
+              alt="Persona en actitud de reflexión y calma"
+              loading="eager"
+              width="420"
+              height="525"
+            >
+          </div>
+
+          <!-- Tarjeta flotante 1 -->
+          <div class="hero__float-card hero__float-card--1">
+            <div class="hero__float-icon hero__float-icon--green">
+              <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            <div class="hero__float-text">
+              <strong>Test completado</strong>
+              <span>Resultado disponible</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta flotante 2 -->
+          <div class="hero__float-card hero__float-card--2">
+            <div class="hero__float-icon hero__float-icon--blue">
+              <i class="bi bi-chat-quote-fill"></i>
+            </div>
+            <div class="hero__float-text">
+              <strong>ThomyBot</strong>
+              <span>Escuchándote ahora...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.hero__content -->
+  </div>
+
+  <!-- Scroll indicator -->
+  <a href="#servicios" class="hero__scroll" aria-label="Desplazarse a servicios">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    Explorar
+  </a>
+
+</section>
+
+
+<!-- ============================================================
+     SERVICIOS / FEATURES
+     ============================================================ -->
+<section class="features" id="servicios" aria-labelledby="servicios-heading">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">¿Qué ofrecemos?</span>
+      <h2 class="section-title" id="servicios-heading">
+        Tecnología al servicio<br>de tu salud emocional
+      </h2>
+      <p class="section-subtitle">
+        Combinamos IA conversacional con herramientas clínicas reconocidas para darte
+        una visión clara de tu bienestar.
+      </p>
+    </div>
+
+    <div class="features__grid">
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-chat-heart-fill"></i>
+        </div>
+        <h3>Conversación empática</h3>
+        <p>Dialoga con una IA entrenada para escucharte sin juzgarte, a cualquier hora del día.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-clipboard-pulse-fill"></i>
+        </div>
+        <h3>Inventario de Beck</h3>
+        <p>Evalúa síntomas de depresión con uno de los instrumentos más utilizados en psicología clínica.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-activity"></i>
+        </div>
+        <h3>Test STAI</h3>
+        <p>Mide tu ansiedad estado-rasgo de forma precisa con el inventario de Spielberger.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-lightbulb-fill"></i>
+        </div>
+        <h3>Recomendaciones personalizadas</h3>
+        <p>Recibe sugerencias adaptadas a tu resultado y, si es necesario, orientación hacia ayuda profesional.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-telephone-inbound-fill"></i>
+        </div>
+        <h3>Conexión con apoyo</h3>
+        <p>Ante señales de riesgo, ThomyBot te conecta con líneas de crisis y recursos de salud mental.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-phone-fill"></i>
+        </div>
+        <h3>Accesible desde cualquier lugar</h3>
+        <p>Diseñado para funcionar perfectamente en celular, tablet o computador, sin instalaciones.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <h3>Privacidad garantizada</h3>
+        <p>Tus conversaciones y resultados son completamente confidenciales. No compartimos tu información.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">
+          <i class="bi bi-clock-fill"></i>
+        </div>
+        <h3>Disponible 24 / 7</h3>
+        <p>No importa la hora ni el día. ThomyBot está siempre listo para escucharte cuando más lo necesitas.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTS EMOCIONALES
+     ============================================================ -->
+<section class="tests-section" id="tests" aria-labelledby="tests-heading">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Evaluación emocional</span>
+      <h2 class="section-title" id="tests-heading">
+        Conoce tu estado emocional
+      </h2>
+      <p class="section-subtitle">
+        Nuestros tests están basados en instrumentos psicológicos validados internacionalmente.
+        Solo toman unos minutos y los resultados son inmediatos.
+      </p>
+    </div>
+
+    <div class="tests__grid">
+
+      <!-- Test Depresión -->
+      <article class="test-card test-card--depression">
+        <div class="test-card__icon-wrap">
+          <div class="test-card__icon-bg" aria-hidden="true">
+            <i class="bi bi-clipboard-heart-fill"></i>
+          </div>
+        </div>
+        <div class="test-card__label">Inventario de Beck</div>
+        <h3>Test de Depresión</h3>
+        <p>
+          El BDI es uno de los instrumentos más utilizados a nivel mundial para medir
+          la presencia e intensidad de síntomas depresivos. Consta de 21 ítems.
+        </p>
+        <div class="test-card__meta">
+          <span class="test-card__meta-item">
+            <i class="bi bi-question-circle" aria-hidden="true"></i>
+            21 preguntas
+          </span>
+          <span class="test-card__meta-item">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            ~10 minutos
+          </span>
+        </div>
+        <a href="{{ url_for('test_depresion') }}" class="btn btn-ghost">
+          Realizar test
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Test Ansiedad -->
+      <article class="test-card test-card--anxiety">
+        <div class="test-card__icon-wrap">
+          <div class="test-card__icon-bg" aria-hidden="true">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+        </div>
+        <div class="test-card__label">Test STAI</div>
+        <h3>Test de Ansiedad</h3>
+        <p>
+          El STAI de Spielberger evalúa la ansiedad como estado (cómo te sientes ahora)
+          y como rasgo (cómo te sientes en general). Consta de 40 ítems.
+        </p>
+        <div class="test-card__meta">
+          <span class="test-card__meta-item">
+            <i class="bi bi-question-circle" aria-hidden="true"></i>
+            40 preguntas
+          </span>
+          <span class="test-card__meta-item">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            ~15 minutos
+          </span>
+        </div>
+        <a href="{{ url_for('test_ansiedad') }}" class="btn btn-ghost">
+          Realizar test
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </article>
+
+    </div>
+
+    <!-- Aviso informativo -->
+    <p style="text-align:center; font-size:0.82rem; color:var(--text-3); margin-top:var(--sp-8); max-width:600px; margin-left:auto; margin-right:auto; line-height:1.7;">
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      Estos tests son herramientas de orientación. No sustituyen el diagnóstico de un profesional de la salud mental.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONOCE A THOMYBOT
+     ============================================================ -->
+<section class="chatbot-section" id="conocenos" aria-labelledby="conocenos-heading">
+  <div class="container">
+    <div class="chatbot-section__inner">
+
+      <!-- Visual -->
+      <div class="chatbot-section__visual" aria-hidden="true">
+        <div class="chatbot-section__phone">
+          <img
+            src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&q=80&auto=format&fit=crop"
+            alt="Vista de la interfaz de chat de ThomyBot"
+            loading="lazy"
+            width="320"
+            height="400"
+          >
+        </div>
+        <div class="chatbot-section__badge">
+          <span class="chatbot-section__badge-dot" aria-hidden="true"></span>
+          En línea ahora
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div>
+        <span class="section-tag">Tu asistente virtual</span>
+        <h2 class="section-title" id="conocenos-heading">
+          Conoce a ThomyBot
+        </h2>
+        <p style="color:var(--text-2); line-height:1.75; margin-bottom:var(--sp-4); font-size:0.97rem;">
+          ThomyBot es un asistente emocional con inteligencia artificial diseñado para
+          ofrecerte un espacio de escucha activa, evaluaciones automáticas del estado emocional
+          y orientación inmediata cuando más lo necesitas.
+        </p>
+
+        <ul class="chatbot-section__list" aria-label="Características de ThomyBot">
+          <li>
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+            Conversaciones naturales, empáticas y sin juicios.
           </li>
-          <li><i class="bi bi-brain  me-2"></i> Recomendaciones automáticas según tu nivel de bienestar.</li>
-          <li><i class="bi bi-headset  me-2"></i> Contacto con líneas de ayuda psicológica si se detecta riesgo alto.
+          <li>
+            <i class="bi bi-clipboard-pulse-fill" aria-hidden="true"></i>
+            Aplica el Inventario de Beck y el Test STAI automáticamente.
           </li>
-          <li><i class="bi bi-clock me-2"></i> Disponible 24/7 desde cualquier dispositivo.</li>
+          <li>
+            <i class="bi bi-brain" aria-hidden="true"></i>
+            Genera recomendaciones adaptadas a tu nivel de bienestar.
+          </li>
+          <li>
+            <i class="bi bi-headset" aria-hidden="true"></i>
+            Conecta con líneas de ayuda si detecta riesgo alto.
+          </li>
+          <li>
+            <i class="bi bi-clock-fill" aria-hidden="true"></i>
+            Disponible 24/7 desde cualquier dispositivo, sin instalar nada.
+          </li>
         </ul>
 
-        <a href="{{ url_for('chat_page') }}"
-          class="btn fw-semibold ms-3 px-4 py-2 rounded-3 shadow-sm btn-primary-custom">Iniciar Chat</a>
+        <a href="{{ url_for('chat_page') }}" class="btn btn-primary btn-lg" style="margin-top:var(--sp-6);">
+          <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+          Iniciar conversación
+        </a>
       </div>
+
     </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CÓMO FUNCIONA (pasos)
+     ============================================================ -->
+<section style="padding: var(--sp-20) 0; background: var(--surface-2);"
+         aria-labelledby="como-heading">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Proceso</span>
+      <h2 class="section-title" id="como-heading">¿Cómo funciona?</h2>
+      <p class="section-subtitle">En tres pasos simples puedes empezar a cuidar tu bienestar emocional.</p>
     </div>
-  </section>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-top:var(--sp-12);">
+
+      <!-- Paso 1 -->
+      <div style="text-align:center; padding: var(--sp-8) var(--sp-6); background:var(--surface); border-radius:var(--r-xl); border:1px solid var(--border); position:relative;">
+        <div style="position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:36px; height:36px; background:var(--blue); color:white; font-weight:800; font-size:1rem; border-radius:50%; display:flex; align-items:center; justify-content:center;">1</div>
+        <div style="width:64px; height:64px; background:var(--surface-2); border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:var(--blue); margin:var(--sp-4) auto var(--sp-5);">
+          <i class="bi bi-person-circle" aria-hidden="true"></i>
+        </div>
+        <h3 style="font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:var(--sp-3);">Ingresa y preséntate</h3>
+        <p style="font-size:0.9rem; color:var(--text-2); line-height:1.7;">
+          Accede al chat, dile tu nombre a ThomyBot y comienza la conversación de forma natural.
+        </p>
+      </div>
+
+      <!-- Paso 2 -->
+      <div style="text-align:center; padding: var(--sp-8) var(--sp-6); background:var(--surface); border-radius:var(--r-xl); border:1px solid var(--border); position:relative;">
+        <div style="position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:36px; height:36px; background:var(--peach); color:var(--navy); font-weight:800; font-size:1rem; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</div>
+        <div style="width:64px; height:64px; background:#FEF5EC; border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:#C0792A; margin:var(--sp-4) auto var(--sp-5);">
+          <i class="bi bi-clipboard-check-fill" aria-hidden="true"></i>
+        </div>
+        <h3 style="font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:var(--sp-3);">Realiza tu evaluación</h3>
+        <p style="font-size:0.9rem; color:var(--text-2); line-height:1.7;">
+          Completa los tests de depresión o ansiedad. Son rápidos y están basados en escalas clínicas.
+        </p>
+      </div>
+
+      <!-- Paso 3 -->
+      <div style="text-align:center; padding: var(--sp-8) var(--sp-6); background:var(--surface); border-radius:var(--r-xl); border:1px solid var(--border); position:relative;">
+        <div style="position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:36px; height:36px; background:var(--green); color:white; font-weight:800; font-size:1rem; border-radius:50%; display:flex; align-items:center; justify-content:center;">3</div>
+        <div style="width:64px; height:64px; background:#E9F7EF; border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:var(--green); margin:var(--sp-4) auto var(--sp-5);">
+          <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+        </div>
+        <h3 style="font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:var(--sp-3);">Recibe orientación</h3>
+        <p style="font-size:0.9rem; color:var(--text-2); line-height:1.7;">
+          ThomyBot analiza tu resultado y te ofrece recomendaciones personalizadas o te orienta hacia ayuda profesional.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 
+<!-- ============================================================
+     TESTIMONIOS
+     ============================================================ -->
+<section class="testimonials" id="testimonios" aria-labelledby="testimonios-heading">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Testimonios</span>
+      <h2 class="section-title" id="testimonios-heading">Lo que dicen nuestros usuarios</h2>
+      <p class="section-subtitle">
+        Personas reales que encontraron en ThomyBot un espacio de apoyo y comprensión.
+      </p>
+    </div>
 
+    <div class="testimonials__grid">
 
-
-
-  <!-- Testimonios -->
-  <section class="testimonios py-5" id="testimonios">
-    <div class="container text-center">
-      <h2 class="fw-bold mb-5">Testimonios de nuestros usuarios</h2>
-
-      <div class="row g-4 justify-content-center">
-        <!-- Testimonio 1 -->
-        <div id="carouselExampleIndicators" class="carousel slide container py-5" data-bs-ride="carousel">
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
-              class="active"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+      <article class="testimonial-card">
+        <div class="testimonial-card__stars" aria-label="5 estrellas">★★★★★</div>
+        <p>
+          "Me ayudó a reconocer que estaba pasando por un nivel moderado de ansiedad.
+          El test fue muy preciso y el chatbot me orientó hacia buscar apoyo profesional."
+        </p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Laura&backgroundColor=b6e3f4"
+                 alt="Avatar de Laura M." loading="lazy" width="44" height="44">
           </div>
-
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <div class="testimonial">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Brian" alt="Usuario 1">
-                <h5>Conversaciones naturales y empáticas</h5>
-                <p>La IA responde de forma cálida y cercana, ayudándote a expresar tus emociones sin juicios.</p>
-              </div>
-            </div>
-
-            <div class="carousel-item">
-              <div class="testimonial">
-                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Destiny" alt="Usuario 2">
-                <h5>Evaluaciones emocionales automáticas</h5>
-                <p>El chatbot aplica el inventario de Beck y test STAI para detectar niveles de ansiedad o depresión.
-                </p>
-              </div>
-            </div>
-
-            <div class="carousel-item">
-              <div class="testimonial">
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Laura" alt="Usuario 3">
-                <h5>Evaluaciones emocionales automáticas</h5>
-                <p>El test de ansiedad fue muy preciso. Me ayudó a reconocer que necesitaba apoyo profesional.</p>
-              </div>
-            </div>
+          <div>
+            <div class="testimonial-card__name">Laura M.</div>
+            <div class="testimonial-card__role">Estudiante universitaria</div>
           </div>
-
-          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
-            data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Anterior</span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
-            data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Siguiente</span>
-          </button>
         </div>
+      </article>
 
+      <article class="testimonial-card">
+        <div class="testimonial-card__stars" aria-label="5 estrellas">★★★★★</div>
+        <p>
+          "La IA responde de forma cálida y cercana. Me sentí escuchado sin miedo
+          a ser juzgado. Es un espacio muy seguro para hablar de lo que sientes."
+        </p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Carlos&backgroundColor=c0aede"
+                 alt="Avatar de Carlos R." loading="lazy" width="44" height="44">
+          </div>
+          <div>
+            <div class="testimonial-card__name">Carlos R.</div>
+            <div class="testimonial-card__role">Profesional de 32 años</div>
+          </div>
+        </div>
+      </article>
 
-      </div>
+      <article class="testimonial-card">
+        <div class="testimonial-card__stars" aria-label="4 estrellas">★★★★☆</div>
+        <p>
+          "El Inventario de Beck me dio una perspectiva que no tenía. Pensé que solo
+          estaba cansada, pero el resultado mostró algo más. Fue el empujón para pedir ayuda."
+        </p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">
+            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Sofia&backgroundColor=ffd5dc"
+                 alt="Avatar de Sofía T." loading="lazy" width="44" height="44">
+          </div>
+          <div>
+            <div class="testimonial-card__name">Sofía T.</div>
+            <div class="testimonial-card__role">Docente</div>
+          </div>
+        </div>
+      </article>
+
     </div>
-  </section>
+  </div>
+</section>
 
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="row mb-4">
-        <div class="col-md-3">
-          <h5>ThomyBot</h5>
-          <p>Asistente virtual con IA 24/7.</p>
-        </div>
-        <div class="col-md-3">
-          <h6>ThomyBot</h6>
-          <ul class="list-unstyled">
-            <li><a href="#inicio" class="text-white text-decoration-none">Inicio</a></li>
-            <li><a href="#Servicios" class="text-white text-decoration-none">Servicios</a></li>
-            <li><a href="#test" class="text-white text-decoration-none">Test Emocionales</a></li>
-            <li><a href="#testimonios" class="text-white text-decoration-none">Testimonios</a></li>
-
-          </ul>
-        </div>
-
-        <div class="col-md-3">
-          <h6>Legal</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('terminos') }}">Términos</a></li>
-            <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
-          </ul>
-        </div>
-        <div class="col-md-3">
-          <h6>Contacto</h6>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <i class="bi bi-envelope-fill me-2"></i>
-              <a href="mailto:thomybot@gmail.com"
-                class="text-white text-decoration-none">ptpachecop@unadvirtual.edu.co</a>
-            </li>
-            <li class="mb-2">
-              <i class="bi bi-telephone-fill me-2"></i>
-              <a href="tel:+573001112233" class="text-white text-decoration-none">+57 314 876 2031</a>
-            </li>
-            <li class="mb-2">
-              <i class="bi bi-geo-alt-fill me-2"></i>
-              <span>Colombia</span>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-      <div class="text-center small mt-4">© 2025 ThomyBot. Todos los derechos reservados.</div>
+<!-- ============================================================
+     CTA FINAL
+     ============================================================ -->
+<section style="padding: var(--sp-20) 0; background: var(--navy); text-align:center; position:relative; overflow:hidden;"
+         aria-labelledby="cta-heading">
+  <div class="container" style="position:relative; z-index:1;">
+    <span class="section-tag" style="background:rgba(255,255,255,0.12); color:#F5C99A;">Empieza hoy</span>
+    <h2 style="font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.6rem); font-weight:600; color:white; margin: var(--sp-4) auto var(--sp-5); max-width:600px; line-height:1.25;" id="cta-heading">
+      El primer paso hacia tu bienestar emocional comienza aquí
+    </h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:1rem; max-width:500px; margin:0 auto var(--sp-8); line-height:1.7;">
+      Sin registros, sin juicios. Solo una conversación honesta con alguien que está
+      aquí para escucharte.
+    </p>
+    <div style="display:flex; gap:var(--sp-4); justify-content:center; flex-wrap:wrap;">
+      <a href="{{ url_for('chat_page') }}" class="btn btn-peach btn-lg">
+        <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+        Iniciar Chat ahora
+      </a>
+      <a href="#tests" class="btn btn-outline btn-lg">
+        Realizar un test
+      </a>
     </div>
-  </footer>
+  </div>
+</section>
 
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Navbar Scroll Effect
-      const navbar = document.querySelector('.navbar');
-      const hideNavBtn = document.getElementById('hide-nav-btn');
-      const restoreNavBtn = document.getElementById('restore-nav-btn');
-      let isNavHiddenByUser = false;
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
 
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          if (!isNavHiddenByUser) {
-            navbar.classList.add('scrolled');
-            navbar.classList.remove('hidden-scroll');
-          } else {
-            navbar.classList.add('scrolled');
-          }
-        } else {
-          navbar.classList.remove('scrolled');
-          navbar.classList.remove('hidden-scroll');
-          restoreNavBtn.classList.remove('visible');
-          isNavHiddenByUser = false;
-        }
-      });
+      <!-- Brand -->
+      <div class="footer__brand">
+        <h3>ThomyBot</h3>
+        <p>
+          Asistente virtual de apoyo emocional con inteligencia artificial.
+          Un espacio seguro, confidencial y disponible 24/7.
+        </p>
+      </div>
 
-      hideNavBtn.addEventListener('click', () => {
-        isNavHiddenByUser = true;
-        navbar.classList.add('hidden-scroll');
-        restoreNavBtn.classList.add('visible');
-      });
+      <!-- Navegación -->
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#tests">Tests emocionales</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+        </ul>
+      </div>
 
-      restoreNavBtn.addEventListener('click', () => {
-        isNavHiddenByUser = false;
-        navbar.classList.remove('hidden-scroll');
-        restoreNavBtn.classList.remove('visible');
-      });
+      <!-- Legal -->
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="{{ url_for('terminos') }}">Términos de uso</a></li>
+          <li><a href="{{ url_for('privacidad') }}">Política de privacidad</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>
+            <a href="mailto:ptpachecop@unadvirtual.edu.co">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              ptpachecop@unadvirtual.edu.co
+            </a>
+          </li>
+          <li>
+            <a href="tel:+573148762031">
+              <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+              +57 314 876 2031
+            </a>
+          </li>
+          <li>
+            <span style="display:inline-flex; align-items:center; gap:var(--sp-2); font-size:0.9rem; color:rgba(255,255,255,0.65);">
+              <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+              Colombia
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2025 ThomyBot. Todos los derechos reservados.</span>
+      <span>Hecho con <i class="bi bi-heart-fill" style="color:var(--peach);" aria-hidden="true"></i> para el bienestar emocional</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+  // --- Navbar scroll ---
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // --- Menú móvil ---
+  const toggler = document.getElementById('nav-toggler');
+  const navMenu = document.getElementById('nav-menu');
+
+  toggler.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    toggler.setAttribute('aria-expanded', isOpen);
+    toggler.innerHTML = isOpen
+      ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+      : '<i class="bi bi-list" aria-hidden="true"></i>';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Cerrar menú al hacer clic en un enlace
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      toggler.setAttribute('aria-expanded', false);
+      toggler.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
+      document.body.style.overflow = '';
     });
+  });
 
+  // --- Animación de entrada al scroll (Intersection Observer) ---
+  const observeTargets = document.querySelectorAll('.feature-card, .test-card, .testimonial-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.5s ease-out both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    const cards = document.querySelectorAll(".testimonial-card");
-    let current = 0;
+  observeTargets.forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
 
-    function rotateTestimonials() {
-      cards[current].classList.remove("active");
-      current = (current + 1) % cards.length;
-      cards[current].classList.add("active");
-    }
-
-    setInterval(rotateTestimonials, 4000); // cambia cada 4 segundos
-
-  </script>
-
-
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.77/build/spline-viewer.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

@@ -1,87 +1,313 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacidad de uso | ThomyBot</title>
-  <link rel="stylesheet" href="../static/css/terminos.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="shortcut icon" href="../static/img/T-removebg-preview.png" type="image/x-icon">
- 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Política de privacidad de ThomyBot — Asistente virtual de apoyo emocional">
+  <meta name="theme-color" content="#1B4F72">
+  <title>Política de Privacidad — ThomyBot</title>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/T-Letra-removebg-preview.png') }}" type="image/png">
 </head>
-<body>
+<body class="legal-page">
 
-  <header>
-    <h1>Política de Privacidad</h1>
-  </header>
+<!-- ══════════════════════════════════════
+     NAVBAR
+     ══════════════════════════════════════ -->
+<nav class="navbar scrolled" id="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="container">
+    <div class="navbar__inner">
 
-  <main>
-    <p>En <strong>ThomyBot</strong> valoramos tu privacidad. Esta política explica cómo manejamos la información que compartes al interactuar con nuestro chatbot.</p>
+      <a href="{{ url_for('home') }}" class="navbar__brand" aria-label="ThomyBot — Inicio">
+        <span class="navbar__brand-icon" aria-hidden="true">T</span>
+        ThomyBot
+      </a>
 
-    <h2>1. Datos recopilados</h2>
-    <p>ThomyBot puede solicitar tu nombre o recibir mensajes que tú mismo escribas, pero no recopila ni almacena datos personales identificables como direcciones, contraseñas o información médica.</p>
+      <ul class="navbar__menu" id="nav-menu" role="menubar">
+        <li role="none"><a href="{{ url_for('home') }}#inicio"      role="menuitem">Inicio</a></li>
+        <li role="none"><a href="{{ url_for('home') }}#servicios"   role="menuitem">Servicios</a></li>
+        <li role="none"><a href="{{ url_for('home') }}#tests"       role="menuitem">Tests</a></li>
+        <li role="none"><a href="{{ url_for('home') }}#testimonios" role="menuitem">Testimonios</a></li>
+      </ul>
 
-    <h2>2. Uso de la información</h2>
-    <p>La información que proporcionas se utiliza únicamente para generar respuestas empáticas y mejorar la interacción del chatbot. No se comparte con terceros ni se utiliza con fines comerciales.</p>
-
-    <h2>3. Seguridad de los datos</h2>
-    <p>Se aplican medidas razonables para proteger la información procesada. Sin embargo, ningún sistema digital es completamente infalible, por lo que no se garantiza seguridad absoluta.</p>
-
-    <h2>4. Enlaces externos</h2>
-    <p>El chatbot o esta web pueden incluir enlaces a fuentes externas (como artículos o guías). No somos responsables del contenido o las prácticas de privacidad de esos sitios.</p>
-
-    <h2>5. Contacto</h2>
-    <p>Si tienes dudas o sugerencias sobre esta política, contáctanos en: <a href="mailto:ptpachecop@unadvirtual.edu.co">ptpachecop@unadvirtual.edu.co</a></p>
-  </main>
-
-
- <footer  >
-    <div class="container">
-      <div class="row mb-4">
-        <div class="col-md-3"><h5>ThomyBot</h5><p>Asistente virtual con IA 24/7.</p></div>
-        <div class="col-md-3">
-          <h6>ThomyBot</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('home') }}#inicio" class="text-white text-decoration-none">Inicio</a></li>
-            <li><a href="{{ url_for('home') }}#Servicios" class="text-white text-decoration-none">Servicios</a></li>
-            <li><a href="{{ url_for('home') }}#test" class="text-white text-decoration-none">Test Emocionales</a></li>
-            <li><a href="{{ url_for('home') }}#testimonios" class="text-white text-decoration-none">Testimonios</a></li>
-           
-          </ul>
-        </div>
-       
-        <div class="col-md-3">
-          <h6>Legal</h6>
-          <ul class="list-unstyled">
-            <li><a href="{{ url_for('terminos') }}">Términos</a></li>
-            <li><a href="{{ url_for('privacidad') }}">Privacidad</a></li>
-          </ul>
-        </div>
-         <div class="col-md-3">
-            <h6>Contacto</h6>
-            <ul class="list-unstyled">
-              <li class="mb-2">
-                <i class="bi bi-envelope-fill me-2"></i>
-                <a href="mailto:thomybot@gmail.com" class="text-white text-decoration-none">ptpachecop@unadvirtual.edu.co</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-telephone-fill me-2"></i>
-                <a href="tel:+573001112233" class="text-white text-decoration-none">+57 314 876 2031</a>
-              </li>
-              <li class="mb-2">
-                <i class="bi bi-geo-alt-fill me-2"></i>
-                <span>Colombia</span>
-              </li>
-            </ul>
-          </div>
-
+      <div class="navbar__actions">
+        <a href="{{ url_for('chat_page') }}" class="btn btn-primary">
+          <i class="bi bi-chat-heart-fill" aria-hidden="true"></i>
+          Iniciar Chat
+        </a>
       </div>
-      <div class="text-center small mt-4">© 2025 ThomyBot. Todos los derechos reservados.</div>
+
+      <button class="navbar__toggler" id="nav-toggler"
+              aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
     </div>
-  </footer>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     CABECERA
+     ══════════════════════════════════════ -->
+<header class="legal-header">
+  <div class="container">
+    <a href="{{ url_for('home') }}" class="test-back-btn" style="margin-bottom:var(--sp-6);">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Volver al inicio
+    </a>
+    <div style="display:flex; align-items:center; justify-content:center; gap:var(--sp-4); margin-bottom:var(--sp-4);">
+      <div style="width:48px; height:48px; background:rgba(212,135,90,0.12); border:1px solid rgba(212,135,90,0.25); border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; font-size:1.35rem; color:var(--peach);" aria-hidden="true">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+    </div>
+    <h1>Política de Privacidad</h1>
+    <p>Última actualización: enero de 2025</p>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════
+     CONTENIDO LEGAL
+     ══════════════════════════════════════ -->
+<main class="legal-body">
+
+  <!-- Intro -->
+  <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-6) var(--sp-8); margin-bottom:var(--sp-10); border-left:4px solid var(--blue);">
+    <p style="font-size:0.97rem; color:var(--text-2); line-height:1.8; margin:0;">
+      En <strong style="color:var(--navy);">ThomyBot</strong> valoramos tu privacidad.
+      Esta política explica cómo manejamos la información que compartes al interactuar
+      con nuestro asistente virtual. Te recomendamos leerla antes de usar el servicio.
+    </p>
+  </div>
+
+  <!-- Sección 1 -->
+  <section class="legal-section" aria-labelledby="priv-1">
+    <h2 id="priv-1">
+      <i class="bi bi-database-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      1. Datos recopilados
+    </h2>
+    <p>
+      ThomyBot puede solicitar los siguientes datos para personalizar la experiencia:
+    </p>
+    <ul>
+      <li><strong>Nombre:</strong> únicamente para dirigirse a ti durante la conversación.</li>
+      <li><strong>Edad y género:</strong> en los tests psicológicos, para ofrecer interpretaciones ajustadas a tablas normativas.</li>
+      <li><strong>Mensajes del chat:</strong> procesados en tiempo real para generar respuestas empáticas.</li>
+    </ul>
+    <p>
+      No recopilamos ni almacenamos: contraseñas, correos electrónicos, números de teléfono,
+      ubicación, datos médicos ni información de pago.
+    </p>
+  </section>
+
+  <!-- Sección 2 -->
+  <section class="legal-section" aria-labelledby="priv-2">
+    <h2 id="priv-2">
+      <i class="bi bi-gear-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      2. Uso de la información
+    </h2>
+    <p>
+      La información que proporcionas se utiliza exclusivamente para:
+    </p>
+    <ul>
+      <li>Generar respuestas empáticas y personalizadas durante la conversación.</li>
+      <li>Calcular e interpretar los resultados de los tests psicológicos.</li>
+      <li>Mejorar la experiencia general del asistente virtual.</li>
+    </ul>
+    <p>
+      <strong>No compartimos tu información</strong> con terceros, ni la usamos con fines
+      comerciales, publicitarios o de analítica externa.
+    </p>
+  </section>
+
+  <!-- Sección 3 -->
+  <section class="legal-section" aria-labelledby="priv-3">
+    <h2 id="priv-3">
+      <i class="bi bi-lock-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      3. Seguridad de los datos
+    </h2>
+    <p>
+      Aplicamos medidas técnicas razonables para proteger la información procesada durante
+      tu sesión. Sin embargo, ningún sistema digital es completamente infalible, por lo que
+      no podemos garantizar seguridad absoluta ante accesos no autorizados.
+    </p>
+    <p>
+      Te recomendamos no compartir información extremadamente sensible (como historiales
+      médicos detallados o datos de identificación) a través del chat.
+    </p>
+  </section>
+
+  <!-- Sección 4 -->
+  <section class="legal-section" aria-labelledby="priv-4">
+    <h2 id="priv-4">
+      <i class="bi bi-clock-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      4. Retención de datos
+    </h2>
+    <p>
+      ThomyBot no almacena el historial de conversaciones entre sesiones. Al cerrar o recargar
+      la página, la conversación se reinicia y los datos de la sesión anterior no son
+      recuperables ni accesibles.
+    </p>
+    <p>
+      Los resultados de los tests psicológicos se muestran únicamente en el momento del
+      cálculo y no son guardados en ninguna base de datos.
+    </p>
+  </section>
+
+  <!-- Sección 5 -->
+  <section class="legal-section" aria-labelledby="priv-5">
+    <h2 id="priv-5">
+      <i class="bi bi-link-45deg" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      5. Enlaces externos
+    </h2>
+    <p>
+      El chatbot o esta web pueden incluir referencias o enlaces a fuentes externas
+      (artículos, guías de salud mental, líneas de crisis). No somos responsables
+      del contenido ni de las prácticas de privacidad de esos sitios externos.
+    </p>
+  </section>
+
+  <!-- Sección 6 -->
+  <section class="legal-section" aria-labelledby="priv-6">
+    <h2 id="priv-6">
+      <i class="bi bi-person-check-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      6. Tus derechos
+    </h2>
+    <p>
+      Dado que no almacenamos datos personales identificables, no existe un proceso
+      formal de solicitud de eliminación. Sin embargo, si tienes alguna preocupación
+      sobre el tratamiento de tu información, puedes contactarnos directamente.
+    </p>
+  </section>
+
+  <!-- Sección 7 -->
+  <section class="legal-section" aria-labelledby="priv-7">
+    <h2 id="priv-7">
+      <i class="bi bi-envelope-fill" style="color:var(--blue); margin-right:var(--sp-2);" aria-hidden="true"></i>
+      7. Contacto
+    </h2>
+    <p>
+      Si tienes dudas, sugerencias o preocupaciones sobre esta política, puedes
+      contactarnos en:
+      <a href="mailto:ptpachecop@unadvirtual.edu.co"
+         style="color:var(--blue); font-weight:600;">
+        ptpachecop@unadvirtual.edu.co
+      </a>
+    </p>
+  </section>
+
+  <!-- Enlace a términos -->
+  <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-5) var(--sp-6); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--sp-4); margin-top:var(--sp-8);">
+    <p style="font-size:0.9rem; color:var(--text-2); margin:0; line-height:1.6;">
+      <i class="bi bi-file-text" aria-hidden="true" style="color:var(--blue);"></i>
+      También puedes consultar nuestros <strong>Términos de uso</strong> para más detalles
+      sobre el uso del servicio.
+    </p>
+    <a href="{{ url_for('terminos') }}" class="btn btn-ghost" style="flex-shrink:0;">
+      Ver términos
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+
+</main>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>ThomyBot</h3>
+        <p>Asistente virtual de apoyo emocional disponible 24/7.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}#inicio">Inicio</a></li>
+          <li><a href="{{ url_for('home') }}#servicios">Servicios</a></li>
+          <li><a href="{{ url_for('home') }}#tests">Tests emocionales</a></li>
+          <li><a href="{{ url_for('home') }}#testimonios">Testimonios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="{{ url_for('terminos') }}">Términos de uso</a></li>
+          <li><a href="{{ url_for('privacidad') }}">Política de privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>
+            <a href="mailto:ptpachecop@unadvirtual.edu.co">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              ptpachecop@unadvirtual.edu.co
+            </a>
+          </li>
+          <li>
+            <a href="tel:+573148762031">
+              <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+              +57 314 876 2031
+            </a>
+          </li>
+          <li>
+            <span style="display:inline-flex; align-items:center; gap:var(--sp-2); font-size:0.9rem; color:rgba(255,255,255,0.65);">
+              <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+              Colombia
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ThomyBot. Todos los derechos reservados.</span>
+      <span>
+        <a href="{{ url_for('terminos') }}" style="color:rgba(255,255,255,0.45); margin-right:var(--sp-4);">Términos</a>
+        <a href="{{ url_for('privacidad') }}" style="color:rgba(255,255,255,0.45);">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+     ══════════════════════════════════════ -->
+<script>
+  const navbar   = document.getElementById('navbar');
+  const toggler  = document.getElementById('nav-toggler');
+  const navMenu  = document.getElementById('nav-menu');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.add('scrolled');
+  }, { passive: true });
+
+  toggler.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    toggler.setAttribute('aria-expanded', isOpen);
+    toggler.innerHTML = isOpen
+      ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+      : '<i class="bi bi-list" aria-hidden="true"></i>';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      toggler.setAttribute('aria-expanded', false);
+      toggler.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+
 </body>
 </html>

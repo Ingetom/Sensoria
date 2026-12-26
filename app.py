@@ -1,11 +1,14 @@
+import os
 import re
 from flask import Flask, request, jsonify, render_template
 import google.generativeai as genai
 
 app = Flask(__name__)
 
-# Configura tu API key de Gemini
-genai.configure(api_key="AIzaSyDOe1XPn_Bs9Uv1U5BzwXm3LpcZBowEVoM")
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    raise RuntimeError("La variable de entorno GEMINI_API_KEY no está configurada.")
+genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 # Variable global para almacenar el nombre del usuario
